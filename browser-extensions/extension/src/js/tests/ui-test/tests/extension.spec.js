@@ -250,6 +250,42 @@ test("Explorer map shows country completion pie charts", async ({ page }) => {
   expect(await pieCharts.count()).toBeGreaterThan(0);
 });
 
+test("Volunteer roles that make up the v-index are shaded", async ({
+  page,
+}) => {
+  await installNetworkFreeMocks(page, countryDomain, "1309364");
+  await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator("#running_challenges_messages_div")).toHaveText(
+    "Additional badges provided by Running Challenges",
+    { timeout: 15000 },
+  );
+
+  const v_index_rows = page
+    .locator('tbody[id^="challenge_tbody_header_"]')
+    .filter({ hasText: "counts towards your v-index" });
+  const v_index_row_ids = await v_index_rows.evaluateAll((rows) =>
+    rows.map((row) => row.id.replace("challenge_tbody_header_", "")),
+  );
+  expect(v_index_row_ids).toEqual([
+    "run-director",
+    "close-down",
+    "report-writer",
+    "token-sorting",
+    "setup",
+    "results-processing",
+  ]);
+
+  const shading = (shortname) =>
+    page
+      .locator(`#challenge_tbody_header_${shortname} th`)
+      .first()
+      .evaluate((cell) => getComputedStyle(cell).backgroundColor);
+  expect(await shading("run-director")).not.toEqual(await shading("marshal"));
+  expect(await shading("setup")).toEqual(await shading("run-director"));
+});
+
 const badgesThatShouldExistMap = {
   // Running badges
   "runner-tourist": ["1309364", "482"],

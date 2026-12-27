@@ -640,7 +640,7 @@ function add_challenge_results(div_id, data) {
       add_table_break_row(
         results_table,
         "Volunteer Challenges",
-        "Get a purple badge when you've done a role once, get a star for doing the role 5+ times, two stars for 10+ times, three stars for 25+ times.",
+        "Get a purple badge when you've done a role once, get a star for doing the role 5+ times, two stars for 10+ times, three stars for 25+ times. Shaded roles count towards your v-index.",
         "running_challenges_volunteer_challenges_heading",
       );
       add_challenges_to_table(results_table, "volunteer_results", data);
