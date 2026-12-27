@@ -2,6 +2,7 @@
 const { test: base, expect, chromium } = require("@playwright/test");
 const path = require("path");
 const fs = require("fs");
+const { isOpenStreetMapTile, fulfilWithBlankTile } = require("./map-tiles");
 
 const PLAYWRIGHT_DEBUG_DIR = path.join(__dirname, "..", "playwright-debug");
 
@@ -54,11 +55,6 @@ function getFixturePath(hostname, athleteId, suffix) {
     "index.html",
   );
 }
-
-const ONE_PX_TRANSPARENT_PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-  "base64",
-);
 
 function getVolunteerFixturePath(hostname, athleteId) {
   return path.join(
@@ -135,12 +131,8 @@ async function installNetworkFreeMocks(page, hostname, athleteId) {
         body: eventsJson,
       });
     }
-    if (url.includes("tile.openstreetmap.org")) {
-      return route.fulfill({
-        status: 200,
-        contentType: "image/png",
-        body: ONE_PX_TRANSPARENT_PNG,
-      });
+    if (isOpenStreetMapTile(url)) {
+      return fulfilWithBlankTile(route);
     }
     return route.abort();
   });
