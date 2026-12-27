@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "d3-voronoi": "1.1.4",
-    "jquery": "3.8.0",
+    "jquery": "4.1.0",
     "leaflet": "1.9.4",
     "leaflet-canvasicon": "0.1.6",
     "leaflet-extra-markers": "2.0.1",

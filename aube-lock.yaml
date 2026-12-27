@@ -14,8 +14,8 @@ importers:
         specifier: 1.1.4
         version: 1.1.4
       jquery:
-        specifier: 3.8.0
-        version: 3.8.0
+        specifier: 4.1.0
+        version: 4.1.0
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -1519,8 +1519,8 @@ packages:
   jquery@3.6.0:
     resolution: {integrity: sha512-JVzAR/AjBvVt2BmYhxRCSYysDsPcssdmTFnzyLEts9qNwmjmu4JTAMYubEfwVOSwpQ1I1sKKFcxhZCI2buerfw==}
 
-  jquery@3.8.0:
-    resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+  jquery@4.1.0:
+    resolution: {integrity: sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -4002,7 +4002,7 @@ snapshots:
 
   jquery@3.6.0: {}
 
-  jquery@3.8.0: {}
+  jquery@4.1.0: {}
 
   js-tokens@4.0.0: {}
 
