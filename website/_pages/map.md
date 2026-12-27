@@ -7,19 +7,14 @@ javascript_libs:
   - third-party/jquery/jquery-3.6.0.js
   - third-party/d3-voronoi/d3-voronoi.js
   - third-party/leaflet-canvasicon/leaflet-canvasicon-0.1.6.js
-  - third-party/leaflet-extramarkers/leaflet-extramarkers-1.0.6.js
   - third-party/leaflet-fullscreen/leaflet-fullscreen-1.1.0.js
-  - third-party/leaflet-markercluster/leaflet-markercluster-1.3.0.js
   - leaflet-slidemenu/leaflet-sidemenu.js
 javascript_onload:
   - file: map.js
     function: draw_map('mapid')
 css_libs:
   - third-party/leaflet/leaflet.css
-  - third-party/leaflet-extramarkers/leaflet.extra-markers.css
   - third-party/leaflet-fullscreen/leaflet-fullscreen.css
-  - third-party/leaflet-markercluster/MarkerCluster.css
-  - third-party/leaflet-markercluster/MarkerCluster.Default.css
   - leaflet-slidemenu/leaflet-sidemenu.css
   - map.css
 ---

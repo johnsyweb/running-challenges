@@ -8,7 +8,7 @@ but is summarised here for ease of use):
 - leaflet v1.9.4 — from npm (`browser-extensions/extension`); extension and website build copy from `node_modules/leaflet/dist` (JS, CSS, images; no vendored copy).
 - d3-voronoi v1.1.4 — from npm (`browser-extensions/extension`); extension and website build copy from `node_modules/d3-voronoi/dist` (no vendored copy).
 
-The LeafletJS library is extensible. The following are from npm (`browser-extensions/extension`); extension and website build copy from `node_modules` (no vendored copy):
+The LeafletJS library is extensible. The following are from npm (`browser-extensions/extension`); the extension build copies them from `node_modules` (no vendored copy), and the website build copies leaflet.fullscreen too:
 
 - leaflet-extra-markers v1.2.2 (JS + CSS/images; CSS URL rewrite in extension build)
 - leaflet.fullscreen v1.6.0 (JS + CSS + icons)
