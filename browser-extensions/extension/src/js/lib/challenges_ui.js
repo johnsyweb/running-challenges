@@ -959,7 +959,7 @@ function create_challenge_map_voronoi(_divId, challenge_data, data) {
   };
 
   // Allow it to be fullscreen
-  r_map.addControl(new L.Control.Fullscreen());
+  L.control.fullscreen().addTo(r_map);
 
   // Set the openstreetmap tiles
   var tilelayer_openstreetmap = L.tileLayer(
