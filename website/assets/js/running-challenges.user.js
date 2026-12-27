@@ -43,6 +43,15 @@
   }
   var chrome = window.chrome;
 
+  var assetBase = "https://cdn.jsdelivr.net/gh/johnsyweb/running-challenges@master/";
+  var repoImageDirs = {"images/badges/":"images/badges/256x256/","images/flags/":"images/flags/twemoji/png/"};
+  function repoImagePath(p) {
+    var dir = Object.keys(repoImageDirs).find(function (d) {
+      return p.indexOf(d) === 0;
+    });
+    return dir ? repoImageDirs[dir] + p.slice(dir.length) : p;
+  }
+
   if (!chrome.runtime) {
     chrome.runtime = {
       getURL: function (path) {
@@ -50,7 +59,7 @@
         if (!p) return "https://running-challenges.co.uk/";
         var base = "https://running-challenges.co.uk/";
         if (p.indexOf("images/") === 0) {
-          return base + "img/" + p.slice(7);
+          return assetBase + repoImagePath(p);
         }
         if (p.indexOf("html/") === 0) {
           if (p === "html/help.html" || p === "html/options.html") {

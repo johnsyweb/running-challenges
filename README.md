@@ -167,7 +167,10 @@ package’s `node_modules`. This produces unpacked and packaged builds in
 (including `web-ext-artifacts` with the `.zip` packages).
 
 To build the userscript, run `mise run build-userscript`. It is written to
-`website/assets/js/running-challenges.user.js`.
+`website/assets/js/running-challenges.user.js`. The userscript can't bundle
+images, so it loads badges, flags and the logo from the `images` directory on
+this repository's `master` branch through [jsDelivr](https://www.jsdelivr.com/).
+New images reach userscript users once they are merged to `master`.
 
 To try your build, run `mise run install-userscript`. It builds the
 userscript, serves it at `http://127.0.0.1:8642/running-challenges.user.js`,

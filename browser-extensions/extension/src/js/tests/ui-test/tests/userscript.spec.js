@@ -4,6 +4,18 @@ const path = require("path");
 const fs = require("fs");
 
 const PLAYWRIGHT_DEBUG_DIR = path.join(__dirname, "..", "playwright-debug");
+const REPO_ROOT = path.join(
+  __dirname,
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+);
+const FORK_ASSET_BASE =
+  "https://cdn.jsdelivr.net/gh/johnsyweb/running-challenges@master/";
 
 const countryDomain = process.env.COUNTRY_HOSTNAME
   ? process.env.COUNTRY_HOSTNAME
@@ -45,6 +57,21 @@ const ONE_PX_TRANSPARENT_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
   "base64",
 );
+
+function imagesNotLoadedFromFork(page, selector) {
+  return page.evaluate(
+    ({ selector, base }) =>
+      Array.from(document.querySelectorAll(selector))
+        .filter(
+          (img) =>
+            !img.src.startsWith(base) ||
+            !img.complete ||
+            img.naturalWidth === 0,
+        )
+        .map((img) => img.src),
+    { selector, base: FORK_ASSET_BASE },
+  );
+}
 
 function getVolunteerFixturePath(hostname, athleteId) {
   return path.join(
@@ -131,17 +158,15 @@ async function installNetworkFreeMocks(page, hostname, athleteId) {
         body: ONE_PX_TRANSPARENT_PNG,
       });
     }
-    if (
-      url.includes("images/badges/") ||
-      url.includes("images/flags/") ||
-      url.includes("running-challenges.co.uk/img/badges/") ||
-      url.includes("running-challenges.co.uk/img/flags/")
-    ) {
-      return route.fulfill({
-        status: 200,
-        contentType: "image/png",
-        body: ONE_PX_TRANSPARENT_PNG,
-      });
+    if (url.startsWith(FORK_ASSET_BASE)) {
+      const repoPath = path.join(REPO_ROOT, url.slice(FORK_ASSET_BASE.length));
+      return fs.existsSync(repoPath)
+        ? route.fulfill({
+            status: 200,
+            contentType: "image/png",
+            body: fs.readFileSync(repoPath),
+          })
+        : route.fulfill({ status: 404 });
     }
     const extramarkersImgMatch = url.match(
       /unpkg\.com\/leaflet-extra-markers@[\d.]+\/dist\/img\/([^/?#]+\.png)/,
@@ -259,26 +284,22 @@ test("Userscript renders explorer map and badges on a parkrun results page", asy
     });
     const badgeImages = badgesDiv.locator("img");
     await expect(badgeImages.first()).toBeVisible({ timeout: 1000 });
-    const atLeastOneBadgeLoaded = await page.evaluate(() => {
-      const imgs = document.querySelectorAll(
-        "#running_challenges_badges_div img",
-      );
-      return Array.from(imgs).some((img) => img.naturalWidth > 0);
-    });
-    expect(atLeastOneBadgeLoaded).toBe(true);
+    await expect
+      .poll(() =>
+        imagesNotLoadedFromFork(page, "#running_challenges_badges_div img"),
+      )
+      .toEqual([]);
 
     // Flags: at least one country flag (e.g. UK) must be present and its image must load.
     const flagsDiv = page.locator("#running_challenges_flags_div");
     await expect(flagsDiv).toHaveCount(1);
     const flagImages = flagsDiv.locator("img");
     await expect(flagImages.first()).toBeVisible({ timeout: 5000 });
-    const atLeastOneFlagLoaded = await page.evaluate(() => {
-      const imgs = document.querySelectorAll(
-        "#running_challenges_flags_div img",
-      );
-      return Array.from(imgs).some((img) => img.naturalWidth > 0);
-    });
-    expect(atLeastOneFlagLoaded).toBe(true);
+    await expect
+      .poll(() =>
+        imagesNotLoadedFromFork(page, "#running_challenges_flags_div img"),
+      )
+      .toEqual([]);
 
     // Map: tiles must be contained (not scattered). Map fills container width (100%) and has fixed height.
     const mapContainer = page.locator("#explorer_map");

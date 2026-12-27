@@ -85,6 +85,13 @@ const userscriptHeader = `// ==UserScript==
 // @grant        none
 // ==/UserScript==`;
 
+const FORK_ASSET_BASE =
+  "https://cdn.jsdelivr.net/gh/johnsyweb/running-challenges@master/";
+const REPO_IMAGE_DIRS = {
+  "images/badges/": "images/badges/256x256/",
+  "images/flags/": "images/flags/twemoji/png/",
+};
+
 const shim = `
 (function () {
   if (typeof document !== "undefined" && document.head) {
@@ -98,6 +105,15 @@ const shim = `
   }
   var chrome = window.chrome;
 
+  var assetBase = ${JSON.stringify(FORK_ASSET_BASE)};
+  var repoImageDirs = ${JSON.stringify(REPO_IMAGE_DIRS)};
+  function repoImagePath(p) {
+    var dir = Object.keys(repoImageDirs).find(function (d) {
+      return p.indexOf(d) === 0;
+    });
+    return dir ? repoImageDirs[dir] + p.slice(dir.length) : p;
+  }
+
   if (!chrome.runtime) {
     chrome.runtime = {
       getURL: function (path) {
@@ -105,7 +121,7 @@ const shim = `
         if (!p) return "https://running-challenges.co.uk/";
         var base = "https://running-challenges.co.uk/";
         if (p.indexOf("images/") === 0) {
-          return base + "img/" + p.slice(7);
+          return assetBase + repoImagePath(p);
         }
         if (p.indexOf("html/") === 0) {
           if (p === "html/help.html" || p === "html/options.html") {
