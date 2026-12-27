@@ -1,5 +1,6 @@
 {
   "name": "running-challenges",
   "private": true,
-  "description": "Browser extension and website for parkrun running challenges"
+  "description": "Browser extension and website for parkrun running challenges",
+  "packageManager": "aube@2.13.0"
 }

@@ -189,13 +189,13 @@ function buildBrowser(browser) {
 
   const artifactsDir = path.join(buildDir, "web-ext-artifacts");
   run(
-    `pnpm exec web-ext build --source-dir "${buildDir}" --artifacts-dir "${artifactsDir}" --ignore-files js/lib/third-party/**`,
+    `aube exec web-ext build --source-dir "${buildDir}" --artifacts-dir "${artifactsDir}" --ignore-files js/lib/third-party/**`,
   );
   if (browser === "firefox") {
     try {
       // Ignore third-party libraries in lint to avoid noise from their innerHTML usage.
       run(
-        `pnpm exec web-ext lint --self-hosted --source-dir "${buildDir}" --ignore-files js/lib/third-party/**`,
+        `aube exec web-ext lint --self-hosted --source-dir "${buildDir}" --ignore-files js/lib/third-party/**`,
       );
     } catch (_) {
       // lint can fail (e.g. Bus error on some platforms); build already ran

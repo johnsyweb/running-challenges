@@ -15,19 +15,19 @@ echo "Target parkrun URL: ${REQUESTED_URL}"
 
 "$ROOT_DIR/script/update"
 
-echo "Starting Chrome with web-ext (via pnpm exec)..."
+echo "Starting Chrome with web-ext (via aube exec)..."
 (
   cd "$ROOT_DIR"
-  pnpm --filter running-challenges-extension exec web-ext run \
+  aube --filter running-challenges-extension exec web-ext run \
     -v \
     -u "${REQUESTED_URL}" \
     --target=chromium \
     --source-dir "${ROOT_DIR}/browser-extensions/chrome/build"
 ) &
 
-echo "Starting Firefox with web-ext (via pnpm exec)..."
+echo "Starting Firefox with web-ext (via aube exec)..."
 cd "$ROOT_DIR"
-exec pnpm --filter running-challenges-extension exec web-ext run \
+exec aube --filter running-challenges-extension exec web-ext run \
   -v \
   -u "${REQUESTED_URL}" \
   --source-dir "${ROOT_DIR}/browser-extensions/firefox/build"

@@ -1,0 +1,11 @@
+packages:
+  - "browser-extensions/extension"
+  - "browser-extensions/extension/src/js/tests"
+  - "browser-extensions/extension/src/js/tests/ui-test"
+paranoid: true
+packageManagerStrictVersion: true
+# 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
+minimumReleaseAge: 10080
+allowBuilds:
+  # Its postinstall polyfills execSync for Node < 0.12, which we never run.
+  spawn-sync: false

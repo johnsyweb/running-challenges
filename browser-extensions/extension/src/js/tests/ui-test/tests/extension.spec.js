@@ -36,7 +36,7 @@ if (
   !fs.existsSync(path.join(extensionPath, "manifest.json"))
 ) {
   throw new Error(
-    `Chrome extension not found at ${extensionPath}. Build the extension and unzip the Chrome zip into extension-binaries/chrome-extension-package/. Run from repo root: pnpm --filter running-challenges-extension run build:extension, then unzip browser-extensions/chrome/build/web-ext-artifacts/running_challenges-chrome-*.zip into that directory.`,
+    `Chrome extension not found at ${extensionPath}. Build the extension and unzip the Chrome zip into extension-binaries/chrome-extension-package/. Run from repo root: aube --filter running-challenges-extension run build:extension, then unzip browser-extensions/chrome/build/web-ext-artifacts/running_challenges-chrome-*.zip into that directory.`,
   );
 }
 
@@ -243,8 +243,7 @@ test("Explorer map shows country completion pie charts", async ({ page }) => {
   // Assert that at least one pie chart canvas is present on the explorer map.
   const pieCharts = explorerMap.locator("canvas.leaflet-piechart-icon");
   await page.waitForFunction(
-    () =>
-      document.querySelectorAll("canvas.leaflet-piechart-icon").length > 0,
+    () => document.querySelectorAll("canvas.leaflet-piechart-icon").length > 0,
     null,
     { timeout: 15000 },
   );

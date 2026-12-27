@@ -16,7 +16,7 @@ source "$ROOT_DIR/build/version.sh"
 export EXTENSION_BUILD_VERSION EXTENSION_BUILD_ID
 
 echo "Building extensions (Chrome and Firefox)..."
-pnpm --filter running-challenges-extension run build:extension
+aube --filter running-challenges-extension run build:extension
 
 echo "script/setup completed successfully."
 echo "You can now run ./script/server to launch Firefox with the extension installed."

@@ -1,0 +1,23 @@
+name: aube-lock
+
+# Regenerates aube-lock.yaml on Renovate branches, runs script/cibuild, and
+# publishes Check Runs on the final HEAD (no GitHub App). See
+# johnsyweb/renovate-config and docs/adr/0002-renovate-for-dependency-updates.md.
+
+on:
+  push:
+    branches: ["renovate/**"]
+
+permissions:
+  contents: write
+  checks: write
+
+jobs:
+  aube-lock:
+    uses: johnsyweb/renovate-config/.github/workflows/aube-lock.yml@49f525c0e3f3f89d7d8410b5bd53d2cdf5a7e7d0
+    with:
+      verify_command: ./script/cibuild
+      check_name: renovate-verify
+      # Required CI job name — when aube-lock fails this goes red so merges cannot ignore it.
+      status_check_names: |
+        ci
