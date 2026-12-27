@@ -7,6 +7,7 @@ module.exports = [
   "parkrun.co.nz",
   "parkrun.co.za",
   "parkrun.com.au",
+  "parkrun.com.de",
   "parkrun.dk",
   "parkrun.fi",
   "parkrun.fr",

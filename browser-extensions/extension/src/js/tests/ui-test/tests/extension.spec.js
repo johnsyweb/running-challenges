@@ -318,6 +318,7 @@ const badgesThatShouldExistMap = {
 
 const notApplicableBadgesPerDomain = {
   "parkrun.co.at": ["volunteer-warm-up-leader"],
+  "parkrun.com.de": ["volunteer-warm-up-leader"],
   "parkrun.pl": ["volunteer-warm-up-leader"],
 };
 
