@@ -142,7 +142,7 @@ jobs:
 
       - name: Install Playwright Browsers
         working-directory: ${{ github.workspace }}
-        run: aube --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
+        run: aube --filter running-challenges-chrome-ui-testing exec playwright install chromium
 
       # Full suite includes "Leaflet markers load with icons", which guards against
       # regressions when moving Leaflet (or other third-party assets) to npm packages.
