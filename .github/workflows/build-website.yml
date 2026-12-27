@@ -32,7 +32,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Copy dependencies to Website directory
