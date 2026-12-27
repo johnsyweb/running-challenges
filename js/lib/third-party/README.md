@@ -11,7 +11,7 @@ but is summarised here for ease of use):
 The LeafletJS library is extensible. The following are from npm (`browser-extensions/extension`); the extension build copies them from `node_modules` (no vendored copy), and the website build copies leaflet.fullscreen too:
 
 - leaflet-extra-markers v1.2.2 (JS + CSS/images; CSS URL rewrite in extension build)
-- leaflet.fullscreen v1.6.0 (JS + CSS + icons)
+- leaflet.fullscreen v5.3.3 (JS + CSS from `dist`; the CSS inlines its icons as SVG)
 - leaflet.markercluster v1.5.3 (JS + CSS)
 
 - leaflet-canvasicon v0.1.6 — from npm; extension and website build copy from `node_modules/leaflet-canvasicon`.

@@ -7,7 +7,7 @@ javascript_libs:
   - third-party/jquery/jquery-3.6.0.js
   - third-party/d3-voronoi/d3-voronoi.js
   - third-party/leaflet-canvasicon/leaflet-canvasicon-0.1.6.js
-  - third-party/leaflet-fullscreen/leaflet-fullscreen-1.1.0.js
+  - third-party/leaflet-fullscreen/leaflet-fullscreen.js
   - leaflet-slidemenu/leaflet-sidemenu.js
 javascript_onload:
   - file: map.js

@@ -25,42 +25,6 @@
  * ]
  */
 
-function get_extension_url(path) {
-  if (
-    typeof browser !== "undefined" &&
-    browser.runtime &&
-    browser.runtime.getURL
-  ) {
-    return browser.runtime.getURL(path);
-  }
-  if (
-    typeof chrome !== "undefined" &&
-    chrome.runtime &&
-    chrome.runtime.getURL
-  ) {
-    return chrome.runtime.getURL(path);
-  }
-  return path;
-}
-
-function apply_fullscreen_icon_styles() {
-  try {
-    var control = document.querySelector(".leaflet-control-zoom-fullscreen");
-    if (!control) return;
-    var iconPath =
-      window.devicePixelRatio && window.devicePixelRatio > 1
-        ? "css/third-party/leaflet-fullscreen/icon-fullscreen-2x.png"
-        : "css/third-party/leaflet-fullscreen/icon-fullscreen.png";
-    var url = get_extension_url(iconPath);
-    control.style.backgroundImage = 'url("' + url + '")';
-    control.style.backgroundSize = "26px 26px";
-    control.style.backgroundRepeat = "no-repeat";
-    control.style.backgroundPosition = "0 0";
-  } catch (e) {
-    // Intentionally ignore styling errors; map still works without icon.
-  }
-}
-
 function generate_challenge_table() {
   // console.log('Generating Challenge Table')
   var table = $("<table></table>");
@@ -604,11 +568,10 @@ function drawExplorerMap(divId, data) {
   createVoronoiMapPrototype();
 
   console.log("Initialising the explorer map container");
-  var r_map = L.map(divId).setView(default_centre, 2);
-  // Allow it to be fullscreen
-  L.control.fullscreen().addTo(r_map);
-
-  apply_fullscreen_icon_styles();
+  var r_map = L.map(divId, { fullscreenControl: true }).setView(
+    default_centre,
+    2,
+  );
 
   // Ensure Leaflet recalculates container size and repositions layers after layout (fixes tiles/markers outside bounds in table layouts).
   r_map.whenReady(function () {
@@ -950,16 +913,16 @@ function create_challenge_map_voronoi(_divId, challenge_data, data) {
   console.log(
     "Initialising the challenge voronoi map container for id=" + map_element_id,
   );
-  var r_map = L.map(map_element_id).setView(map_centre_lat_lon, 2);
+  var r_map = L.map(map_element_id, { fullscreenControl: true }).setView(
+    map_centre_lat_lon,
+    2,
+  );
 
   // Add the new map to our set of maps for future reference
   challenge_maps[map_element_id] = {
     map: r_map,
     div_id: map_element_id,
   };
-
-  // Allow it to be fullscreen
-  L.control.fullscreen().addTo(r_map);
 
   // Set the openstreetmap tiles
   var tilelayer_openstreetmap = L.tileLayer(
@@ -1117,7 +1080,10 @@ function create_challenge_map_standard(map_id, challenge_data, data) {
       map_centre_lat_lon = [+home_parkrun_info.lat, +home_parkrun_info.lon];
     }
   }
-  var mymap = L.map(map_element_id).setView(map_centre_lat_lon, 10);
+  var mymap = L.map(map_element_id, { fullscreenControl: true }).setView(
+    map_centre_lat_lon,
+    10,
+  );
 
   // Add the new map to our set of maps for future reference
   challenge_maps[map_element_id] = {
@@ -1316,10 +1282,6 @@ function create_challenge_map_standard(map_id, challenge_data, data) {
   L.control
     .layers(base_maps, overlay_markers, layer_control_options)
     .addTo(mymap);
-
-  L.control.fullscreen().addTo(mymap);
-
-  apply_fullscreen_icon_styles();
 }
 
 function event_has_valid_location(event_info) {

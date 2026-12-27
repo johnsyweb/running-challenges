@@ -102,8 +102,8 @@ function buildBrowser(browser) {
     path.join(thirdPartyJs, "leaflet/leaflet-1.3.1.js"),
   );
   copy(
-    path.join(nm, "leaflet.fullscreen/Control.FullScreen.js"),
-    path.join(thirdPartyJs, "leaflet-fullscreen/leaflet-fullscreen-1.1.0.js"),
+    path.join(nm, "leaflet.fullscreen/dist/Control.FullScreen.umd.js"),
+    path.join(thirdPartyJs, "leaflet-fullscreen/leaflet-fullscreen.js"),
   );
   copy(
     path.join(nm, "leaflet.markercluster/dist/leaflet.markercluster.js"),
@@ -167,16 +167,10 @@ function buildBrowser(browser) {
     (_, file) => `url("${basePath}/${file}")`,
   );
   fs.writeFileSync(extramarkersCssPath, rewrittenCss);
-  for (const file of [
-    "Control.FullScreen.css",
-    "icon-fullscreen.png",
-    "icon-fullscreen-2x.png",
-  ]) {
-    copy(
-      path.join(nm, "leaflet.fullscreen", file),
-      path.join(thirdPartyCss, "leaflet-fullscreen", file),
-    );
-  }
+  copy(
+    path.join(nm, "leaflet.fullscreen/dist/Control.FullScreen.css"),
+    path.join(thirdPartyCss, "leaflet-fullscreen/Control.FullScreen.css"),
+  );
   for (const file of ["MarkerCluster.css", "MarkerCluster.Default.css"]) {
     copy(
       path.join(nm, "leaflet.markercluster/dist", file),

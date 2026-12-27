@@ -3,7 +3,7 @@
 // Bootstrap must run first so window.$ and window.L exist before any extension code.
 import "./bootstrap.js";
 
-import "../node_modules/leaflet.fullscreen/Control.FullScreen.js";
+import "../node_modules/leaflet.fullscreen/dist/Control.FullScreen.umd.js";
 import "../node_modules/leaflet.markercluster/dist/leaflet.markercluster.js";
 import "../node_modules/leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js";
 import "../node_modules/leaflet-canvasicon/leaflet-canvasicon.js";
@@ -35,4 +35,3 @@ if (typeof document !== "undefined") {
     window.addEventListener("DOMContentLoaded", start, { once: true });
   }
 }
-

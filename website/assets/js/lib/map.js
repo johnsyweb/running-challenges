@@ -335,7 +335,7 @@ function draw_map(map_id) {
 
   // Create the map centred on Bushy
   var bushy = [51.410992, -0.335791];
-  mymap = L.map(map_id).setView(bushy, 13);
+  mymap = L.map(map_id, { fullscreenControl: true }).setView(bushy, 13);
 
   // Define, and use, the openstreetmap tiles
   var tilelayer_openstreetmap = L.tileLayer(
@@ -346,9 +346,6 @@ function draw_map(map_id) {
     },
   );
   tilelayer_openstreetmap.addTo(mymap);
-
-  // Allow the user to make the map go fullscreen
-  L.control.fullscreen().addTo(mymap);
 
   console.log("Basic map created");
 

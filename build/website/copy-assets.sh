@@ -36,7 +36,7 @@ mkdir -p website/assets/js/lib/third-party/d3-voronoi
 cp "$D3_NM/d3-voronoi.js" website/assets/js/lib/third-party/d3-voronoi/d3-voronoi.js
 LFS_NM="browser-extensions/extension/node_modules/leaflet.fullscreen"
 mkdir -p website/assets/js/lib/third-party/leaflet-fullscreen
-cp "$LFS_NM/Control.FullScreen.js" website/assets/js/lib/third-party/leaflet-fullscreen/leaflet-fullscreen-1.1.0.js
+cp "$LFS_NM/dist/Control.FullScreen.umd.js" website/assets/js/lib/third-party/leaflet-fullscreen/leaflet-fullscreen.js
 LCI_NM="browser-extensions/extension/node_modules/leaflet-canvasicon"
 mkdir -p website/assets/js/lib/third-party/leaflet-canvasicon
 cp "$LCI_NM/leaflet-canvasicon.js" website/assets/js/lib/third-party/leaflet-canvasicon/leaflet-canvasicon-0.1.6.js
@@ -50,5 +50,4 @@ mkdir -p website/assets/css/third-party/leaflet
 cp "$L_NM/leaflet.css" website/assets/css/third-party/leaflet/
 cp -r "$L_NM/images" website/assets/css/third-party/leaflet/
 mkdir -p website/assets/css/third-party/leaflet-fullscreen
-cp "$LFS_NM/Control.FullScreen.css" website/assets/css/third-party/leaflet-fullscreen/leaflet-fullscreen.css
-cp "$LFS_NM/icon-fullscreen.png" "$LFS_NM/icon-fullscreen-2x.png" website/assets/css/third-party/leaflet-fullscreen/
+cp "$LFS_NM/dist/Control.FullScreen.css" website/assets/css/third-party/leaflet-fullscreen/leaflet-fullscreen.css

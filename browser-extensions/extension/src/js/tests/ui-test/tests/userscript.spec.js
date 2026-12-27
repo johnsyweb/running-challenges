@@ -422,6 +422,9 @@ test("Userscript challenge map (Pirates) shows eight event markers for athlete 4
       markerCount,
       `Pirates challenge map should have at least 8 event markers (8 qualifying events; extension shows 8), got ${markerCount}`,
     ).toBeGreaterThanOrEqual(8);
+    await expect(
+      piratesMap.locator(".leaflet-control-zoom-fullscreen"),
+    ).toBeVisible();
   } catch (err) {
     await saveConsoleAndRethrow(err);
   }

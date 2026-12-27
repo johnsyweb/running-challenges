@@ -4,6 +4,7 @@ import esbuild from "esbuild";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { leafletFromGlobal } from "./leaflet-from-global.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -204,6 +205,7 @@ async function build() {
     format: "iife",
     target: ["chrome100", "firefox100"],
     outfile,
+    plugins: [leafletFromGlobal],
     banner: {
       js: `${userscriptHeader}\n\n${shim}\n`,
     },
