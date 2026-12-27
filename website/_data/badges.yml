@@ -1,7 +1,5 @@
 ---
-
 runner:
-
   - shortname: tourist
     name: Tourist
     description: Run at 20+ different parkrun locations anywhere in the world
@@ -28,7 +26,7 @@ runner:
 
   - shortname: stopwatch-bingo
     name: Stopwatch Bingo
-    description:  Collect all the seconds from 00 to 59 in your finishing times.
+    description: Collect all the seconds from 00 to 59 in your finishing times.
 
   - shortname: pirates
     name: Pirates!
@@ -40,7 +38,7 @@ runner:
 
   - shortname: compass-club
     name: Compass Club
-    description:  Run at a parkrun named after each of the four compass points.
+    description: Run at a parkrun named after each of the four compass points.
 
   - shortname: full-ponty
     name: The Full Ponty
@@ -51,11 +49,11 @@ runner:
     description: Run at Bushy parkrun, where it all began.
 
   - shortname: christmas-day
-    name:  Christmas Day
+    name: Christmas Day
     description: Run a parkrun on the 25th of December.
 
   - shortname: nyd-double
-    name:  NYD Double
+    name: NYD Double
     description: Run two parkruns on one New Year's Day.
 
   - shortname: groundhog-day
@@ -76,15 +74,15 @@ runner:
 
   - shortname: obsessive-bronze
     name: Bronze Level Obsessive
-    description:  Run 30+ parkruns in one calendar year.
+    description: Run 30+ parkruns in one calendar year.
 
   - shortname: obsessive-silver
     name: Silver Level Obsessive
-    description:  Run 40+ parkruns in one calendar year.
+    description: Run 40+ parkruns in one calendar year.
 
   - shortname: obsessive-gold
     name: Gold Level Obsessive
-    description:  Run 50+ parkruns in one calendar year.
+    description: Run 50+ parkruns in one calendar year.
 
   - shortname: record-breaker
     name: Record Breaker
@@ -92,7 +90,6 @@ runner:
     badge_name: runner-record-breaker-78
 
 volunteer:
-
   - shortname: equipment-storage
     name: Equipment Storage and Delivery
     description: Fill your shed with signs and high-viz!
@@ -196,7 +193,7 @@ volunteer:
   - shortname: other
     name: Other
     description: Some parkruns have other roles that don't fit into the regular categories above, this role is a catch all that can be anything from carpark-management to human-clothes-hook!
-    
+
   - shortname: parkwalker
     name: parkwalker
-    description: The parkwalker is a friendly face(s) who provide support and encouragement to walkers at parkrun events   
+    description: The parkwalker is a friendly face(s) who provide support and encouragement to walkers at parkrun events
