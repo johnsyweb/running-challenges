@@ -261,12 +261,41 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  build-website:
+    name: Build the website
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_FROZEN: "true"
+      JEKYLL_ENV: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install toolchain with mise
+        uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
+        with:
+          install: true
+
+      - name: Install JavaScript dependencies
+        run: aube ci
+
+      - name: Copy dependencies to Website directory
+        run: bash ./build/website/copy-assets.sh
+
+      - name: Build the Jekyll site with the locked gems
+        working-directory: website
+        run: |
+          bundle install
+          bundle exec jekyll build --trace
+
   # The branch ruleset requires this single check, so the UI Testing matrix
   # can grow or shrink without editing the ruleset.
   ci:
     needs:
       - test-javascript-libraries
       - build-extension
+      - build-website
       - integration-test
       - publish-extension
     if: ${{ always() }}
