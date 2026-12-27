@@ -7,6 +7,10 @@ on:
       - master
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test-javascript-libraries:
     name: Test the Javascript libraries
@@ -21,12 +25,11 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
-      - name: Run script/cibuild
-        run: ./script/cibuild
-        shell: bash
+      - name: Run the unit tests with coverage
+        run: aube --filter running-challenges-tests run test-with-coverage
 
   build-extension:
     name: Build the extension
@@ -41,7 +44,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Build extensions (Chrome and Firefox)
@@ -69,7 +72,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - build-extension
-      - test-javascript-libraries
     strategy:
       matrix:
         country_hostname:
@@ -116,15 +118,10 @@ jobs:
       - name: Show built extension packages
         run: ls -lR extension-binaries
 
-      - name: Configure node v20
+      - name: Install toolchain with mise
         uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
           install: true
-
-      - name: Install Required OS packages
-        run: |
-          sudo apt-get update && \
-          sudo apt-get install -y xvfb unzip
 
       - name: Unpack extension
         run: |
@@ -132,9 +129,15 @@ jobs:
           cd extension-binaries/chrome-extension-package
           unzip *.zip
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         working-directory: ${{ github.workspace }}
         run: aube ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('aube-lock.yaml') }}
 
       - name: Install Playwright Browsers
         working-directory: ${{ github.workspace }}
@@ -277,7 +280,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Copy dependencies to Website directory

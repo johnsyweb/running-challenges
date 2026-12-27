@@ -41,7 +41,7 @@ jobs:
           echo "sanitised branch name: ${SANITISED_BRANCH_NAME}"
           echo "sanitised-branch-name=${SANITISED_BRANCH_NAME}" >> $GITHUB_OUTPUT
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       # Prepare the website directory
