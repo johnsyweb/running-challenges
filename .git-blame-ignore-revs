@@ -2,3 +2,5 @@
 a50a2bb3b784f39205ecc1d925d20836512451ba
 # style: format i18n.js and badges.yml with Prettier
 4f180dd82497aab0a5468c09d088da6d87e7797e
+# style: format the userscript build script and spec with Prettier
+759652b3824d1482a15791ff297db2587b87a41b
