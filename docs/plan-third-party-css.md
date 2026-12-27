@@ -19,7 +19,7 @@ The only remaining “third-party CSS” to finish was **leaflet-extramarkers**;
 
 ### 1. Confirm npm package layout
 
-- From repo root (or `browser-extensions/extension` where `nm` points): inspect `node_modules/leaflet-extra-markers` (or the pnpm-linked path).
+- From repo root (or `browser-extensions/extension` where `nm` points): inspect `node_modules/leaflet-extra-markers` (or the aube-linked path).
 - Find:
   - CSS file (e.g. `dist/leaflet.extra-markers.css` or `dist/css/...`).
   - Image directory and filenames (e.g. `images/markers_default.png`, `markers_shadow.png`, `*@2x.png`). The package uses `img/`; we copy to `images/` and rewrite URLs in the build script.
@@ -45,9 +45,9 @@ The only remaining “third-party CSS” to finish was **leaflet-extramarkers**;
 ## Risks / notes
 
 - **Image path mismatch**: If the npm package uses `img/` instead of `images/`, copy or symlink into `images/` in the build so the rewritten CSS still matches.
-- **No other vendored CSS**: After this, there are no remaining vendored third-party assets in the plan; leaflet-piechart is sourced from GitHub via pnpm. No further “third-party CSS” to migrate for the current plan.
+- **No other vendored CSS**: After this, there are no remaining vendored third-party assets in the plan; leaflet-piechart is sourced from GitHub via aube. No further “third-party CSS” to migrate for the current plan.
 
 ## Out of scope (unchanged)
 
-- leaflet-canvasicon and leaflet-piechart are from npm / GitHub (pnpm); no vendored JS remains.
+- leaflet-canvasicon and leaflet-piechart are from npm / GitHub (aube); no vendored JS remains.
 - No new bundler or build tool; we only change where leaflet-extramarkers CSS/images come from and how extension URLs are applied.

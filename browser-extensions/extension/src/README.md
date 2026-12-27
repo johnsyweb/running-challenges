@@ -33,11 +33,11 @@ Currently they will just be printed to the GitHub Actions logs.
 Run the tests in the `js` directory with (from the repository root):
 
 ```
-pnpm --filter running-challenges-tests run test
+aube --filter running-challenges-tests run test
 ```
 
 Or, if you want the coverage report:
 
 ```
-pnpm --filter running-challenges-tests run test-with-coverage
+aube --filter running-challenges-tests run test-with-coverage
 ```

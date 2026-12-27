@@ -7,8 +7,8 @@ This project uses [Mocha] for unit testing.
 To run the unit tests locally (from the repository root):
 
 ```sh
-pnpm install
-pnpm --filter running-challenges-tests run test-with-coverage
+aube install
+aube --filter running-challenges-tests run test-with-coverage
 ```
 
 ## Automated browser testing

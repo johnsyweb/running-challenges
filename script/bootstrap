@@ -11,24 +11,21 @@ if ! command -v mise >/dev/null 2>&1; then
   if [[ -x "${HOME}/.local/bin/mise" ]]; then
     export PATH="${HOME}/.local/bin:${PATH}"
   else
-    echo "mise is required to install the dev toolchain (Node.js, pnpm, Ruby)." >&2
+    echo "mise is required to install the dev toolchain (Node.js, aube, Ruby)." >&2
     echo "Install it from: https://mise.jdx.dev" >&2
     exit 1
   fi
 fi
 
-# Install dev tools from mise.toml (node, pnpm, ruby, etc.)
+# Install dev tools from mise.toml (node, aube, ruby, etc.)
 if [[ -f "mise.toml" ]]; then
   echo "Installing dev tools with mise..."
   mise install
   eval "$(mise activate bash)" 2>/dev/null || true
 fi
 
-# Install extension build dependencies via pnpm when in a pnpm workspace
-if [[ -f "pnpm-workspace.yaml" ]] && command -v pnpm >/dev/null 2>&1; then
-  echo "Installing extension dependencies with pnpm..."
-  pnpm install
-fi
+echo "Installing JavaScript dependencies with aube..."
+aube install
 
 echo "script/bootstrap completed successfully."
 

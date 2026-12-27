@@ -36,7 +36,7 @@ if (
   !fs.existsSync(path.join(extensionPath, "manifest.json"))
 ) {
   throw new Error(
-    `Chrome extension not found at ${extensionPath}. Build the extension and unzip the Chrome zip into extension-binaries/chrome-extension-package/. Run from repo root: pnpm --filter running-challenges-extension run build:extension, then unzip browser-extensions/chrome/build/web-ext-artifacts/running_challenges-chrome-*.zip into that directory.`,
+    `Chrome extension not found at ${extensionPath}. Build the extension and unzip the Chrome zip into extension-binaries/chrome-extension-package/. Run from repo root: aube --filter running-challenges-extension run build:extension, then unzip browser-extensions/chrome/build/web-ext-artifacts/running_challenges-chrome-*.zip into that directory.`,
   );
 }
 

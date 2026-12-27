@@ -32,8 +32,8 @@ jobs:
         with:
           install: true
 
-      - name: Install pnpm dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install JavaScript dependencies
+        run: aube ci
 
       - name: Copy dependencies to Website directory
         run: bash ./build/website/copy-assets.sh

@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-# Prefer web-ext from pnpm workspace when present
+# Prefer web-ext from the aube workspace when present
 export PATH="${ROOT_DIR}/node_modules/.bin:${PATH}"
 
 echo "Running script/update"
@@ -17,10 +17,10 @@ source "$ROOT_DIR/build/version.sh"
 export EXTENSION_BUILD_VERSION EXTENSION_BUILD_ID
 
 echo "Rebuilding extensions (Chrome and Firefox)..."
-pnpm --filter running-challenges-extension run build:extension
+aube --filter running-challenges-extension run build:extension
 
 echo "Building userscript bundle..."
-pnpm --filter running-challenges-extension run build:userscript
+aube --filter running-challenges-extension run build:userscript
 
 echo "script/update completed successfully."
 

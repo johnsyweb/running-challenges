@@ -21,11 +21,11 @@ jobs:
         with:
           install: true
 
-      - name: Install pnpm dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install JavaScript dependencies
+        run: aube ci
 
       - name: Install Playwright Browsers
-        run: pnpm --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
+        run: aube --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
 
       - name: Run script/cibuild
         run: ./script/cibuild
@@ -44,14 +44,14 @@ jobs:
         with:
           install: true
 
-      - name: Install pnpm dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install JavaScript dependencies
+        run: aube ci
 
       - name: Build extensions (Chrome and Firefox)
         run: |
           source build/version.sh
           export EXTENSION_BUILD_VERSION EXTENSION_BUILD_ID
-          pnpm --filter running-challenges-extension run build:extension
+          aube --filter running-challenges-extension run build:extension
         env:
           EXTENSION_BUILD_ID: ${{ github.run_number }}
 
@@ -135,19 +135,19 @@ jobs:
           cd extension-binaries/chrome-extension-package
           unzip *.zip
 
-      - name: Install pnpm dependencies
+      - name: Install JavaScript dependencies
         working-directory: ${{ github.workspace }}
-        run: pnpm install --frozen-lockfile
+        run: aube ci
 
       - name: Install Playwright Browsers
         working-directory: ${{ github.workspace }}
-        run: pnpm --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
+        run: aube --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
 
       # Full suite includes "Leaflet markers load with icons", which guards against
-      # regressions when moving Leaflet (or other third-party assets) to pnpm.
+      # regressions when moving Leaflet (or other third-party assets) to npm packages.
       - name: Run Playwright tests
         working-directory: ${{ github.workspace }}
-        run: xvfb-run pnpm --filter running-challenges-chrome-ui-testing run test
+        run: xvfb-run aube --filter running-challenges-chrome-ui-testing run test
         env:
           COUNTRY_HOSTNAME: "${{ matrix.country_hostname }}"
 

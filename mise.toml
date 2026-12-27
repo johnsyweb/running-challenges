@@ -1,6 +1,6 @@
 [tools]
 node = "20"
-pnpm = "10"
+aube = "2.13.0"
 ruby = "3.4"
 
 [tasks.bundle-install]
@@ -14,11 +14,11 @@ run = "cd website && bundle update --bundler"
 [tasks.build-userscript]
 description = "Build the userscript into website/assets/js/running-challenges.user.js"
 run = [
-  "pnpm install --frozen-lockfile",
-  "pnpm --filter running-challenges-extension run build:userscript",
+  "aube install --frozen-lockfile",
+  "aube --filter running-challenges-extension run build:userscript",
 ]
 
 [tasks.install-userscript]
 description = "Build the userscript and open it from localhost so your userscript manager offers to install it (Ctrl+C to stop)"
 depends = ["build-userscript"]
-run = "pnpm dlx http-server@14 website/assets/js -a 127.0.0.1 -p 8642 -c-1 -o /running-challenges.user.js"
+run = "aube dlx http-server@14 website/assets/js -a 127.0.0.1 -p 8642 -c-1 -o /running-challenges.user.js"

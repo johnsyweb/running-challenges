@@ -91,7 +91,7 @@ This repository includes a `script/` directory that follows GitHub's [scripts-to
 These scripts are the preferred way to bootstrap the project, run tests, and quickly see changes in the browser extensions.
 
 - `./script/bootstrap`  
-  Installs core tooling (via `mise` and `pnpm`) and JavaScript dependencies; see `build/README.md` for build-time details.
+  Installs core tooling (via `mise`) and JavaScript dependencies (via [aube](https://aube.en.dev/)); see `build/README.md` for build-time details.
 
 - `./script/setup`  
   Runs `script/bootstrap`, then builds both the Chrome and Firefox extensions via the Node build script.
@@ -109,7 +109,7 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
   Builds the website assets and runs the local Jekyll site via Docker (`build/website/build-local-and-run.sh`). If `PORT` is provided, it overrides the `JEKYLL_PORT` environment variable for that run (default 4000).
 
 - `./script/test`  
-  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` pnpm workspace package (`browser-extensions/extension/src/js/tests`), then runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`).
+  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` workspace package (`browser-extensions/extension/src/js/tests`), then runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`).
 
 - `./script/cibuild`  
   Wrapper suitable for CI servers; currently runs `script/test`.
@@ -121,10 +121,10 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
 
 To ensure consistent tool versions between local development and CI, this repository uses [`mise`](https://mise.jdx.dev/):
 
-- Tool versions are defined in `mise.toml` (for example, Node.js 20, pnpm 10, and Ruby 3.4).
-- On a local machine, install [mise](https://mise.jdx.dev/) if you do not have it, then from the repository root run `./script/bootstrap`. Bootstrap runs `mise install` to install the toolchain (Node.js, pnpm, Ruby) from `mise.toml`, then `pnpm install` for extension build dependencies (such as `web-ext`).
-- Run one-off commands with the same toolchain using `mise exec`, for example `mise exec -- pnpm --version`.
-- In GitHub Actions, the [`jdx/mise-action`](https://github.com/jdx/mise-action) workflow step reads `mise.toml` and installs the same tool versions; extension jobs then run `pnpm install --frozen-lockfile`.
+- Tool versions are defined in `mise.toml` (for example, Node.js 20, aube, and Ruby 3.4).
+- On a local machine, install [mise](https://mise.jdx.dev/) if you do not have it, then from the repository root run `./script/bootstrap`. Bootstrap runs `mise install` to install the toolchain (Node.js, aube, Ruby) from `mise.toml`, then `aube install` for extension build dependencies (such as `web-ext`).
+- Run one-off commands with the same toolchain using `mise exec`, for example `mise exec -- aube --version`.
+- In GitHub Actions, the [`jdx/mise-action`](https://github.com/jdx/mise-action) workflow step reads `mise.toml` and installs the same tool versions; extension jobs then run `aube ci`.
 - To verify the Jekyll website builds and runs (e.g. after upgrading Ruby), run `./script/server-website`.
 
 ### Building the browser extensions
@@ -142,7 +142,7 @@ Mozilla provide a small tool, [`web-ext`](https://developer.mozilla.org/en-US/Ad
 to package and lint check Firefox browser extensions, which is used for
 packaging both the Chrome and Firefox extensions. The lint checking is of
 limited use for Chrome, but is still run for reference. `./script/bootstrap`
-installs it as a pnpm dependency.
+installs it as a workspace dependency.
 
 The recommended way to build is:
 
@@ -154,11 +154,11 @@ or, after bootstrapping, `./script/update`. You can also build directly with:
 
 ```
 source build/version.sh && export EXTENSION_BUILD_VERSION EXTENSION_BUILD_ID
-mise exec -- pnpm --filter running-challenges-extension run build:extension
+mise exec -- aube --filter running-challenges-extension run build:extension
 ```
 
-Third-party libraries (jQuery, Leaflet, and plugins) are installed as pnpm
-dependencies and copied into the build; the build script uses the extension
+Third-party libraries (jQuery, Leaflet, and plugins) are installed as npm
+packages and copied into the build; the build script uses the extension
 package’s `node_modules`. This produces unpacked and packaged builds in
 `browser-extensions/chrome/build` and `browser-extensions/firefox/build`
 (including `web-ext-artifacts` with the `.zip` packages).
@@ -239,7 +239,7 @@ This repository uses GitHub Actions for continuous integration and deployment:
 This repository uses [Dependabot](https://docs.github.com/en/code-security/dependabot), configured in `.github/dependabot.yml`, to keep dependencies up to date every Monday at 9:00 AM UTC:
 
 - **GitHub Actions**: all workflow actions.
-- **pnpm (JavaScript)**: extension, unit-test, and Playwright UI-test workspace packages (root `pnpm-lock.yaml`).
+- **aube (JavaScript)**: extension, unit-test, and Playwright UI-test workspace packages (root `aube-lock.yaml`).
 - **Ruby/Bundler**: Jekyll and other Ruby gems.
 
 Dependabot groups related updates, labels its pull requests (`dependencies`, `github-actions`, `pnpm`, `ruby`, `bundler`, `automated`), and uses a `chore:` commit prefix.
@@ -247,7 +247,7 @@ Dependabot groups related updates, labels its pull requests (`dependencies`, `gi
 To update dependencies manually:
 
 - **GitHub Actions**: edit workflow files in `.github/workflows/`
-- **pnpm**: run `pnpm update` at the repository root (or `pnpm update --filter running-challenges-tests` for test dependencies only)
+- **aube**: run `aube update` at the repository root (or `aube --filter running-challenges-tests update` for test dependencies only)
 - **Ruby**: run `bundle update` in the `website/` directory
 
 ### Further documentation
