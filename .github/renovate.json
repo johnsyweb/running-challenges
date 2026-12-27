@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>johnsyweb/renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "aube pinned by the packageManager field, which Renovate's npm manager skips for aube",
+      "managerFilePatterns": ["/(^|/)package\\.json$/"],
+      "matchStrings": [
+        "\"packageManager\":\\s*\"aube@(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "aube",
+      "packageNameTemplate": "jdx/aube",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Bump aube in mise.toml and package.json together so the pinned versions cannot drift apart",
+      "matchPackageNames": ["aube", "jdx/aube", "aubepkg/aube"],
+      "groupName": "aube",
+      "groupSlug": "aube"
+    }
+  ]
+}

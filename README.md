@@ -204,7 +204,7 @@ You might find you need to update the `Gemfile.lock` file occasionally.
 
 #### Updating Ruby dependencies
 
-Dependabot will automatically create pull requests for outdated Ruby dependencies. Check the [Dependencies tab](https://github.com/fraz3alpha/running-challenges/network/dependencies) or look for PRs labelled `dependencies` and `ruby`.
+Renovate automatically creates pull requests for outdated Ruby dependencies (see [Dependency management](#dependency-management)).
 
 If you need to update manually, run from the `website` directory:
 
@@ -236,17 +236,19 @@ This repository uses GitHub Actions for continuous integration and deployment:
 - **Staging website** (`.github/workflows/build-staging-website.yml`): on push to any branch except `master`, `gh-pages`, or `gh-pages-staging`, or run manually, builds and deploys a staging version to `staging.running-challenges.co.uk`.
 - **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master` and on pull requests, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): on push to `master`, pull requests against `master`, and weekly, runs CodeQL security analysis.
+- **aube-lock** (`.github/workflows/aube-lock.yml`): on pushes to Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes the checks that let Renovate merge.
 - **aube-audit** (`.github/workflows/aube-audit.yml`): every Monday morning (Melbourne time), or run manually, runs the same check as `./script/audit`.
 
 ### Dependency management
 
-This repository uses [Dependabot](https://docs.github.com/en/code-security/dependabot), configured in `.github/dependabot.yml`, to keep dependencies up to date every Monday at 9:00 AM UTC:
+[Renovate](https://docs.renovatebot.com/) keeps dependencies up to date using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, configured in `.github/renovate.json`:
 
-- **GitHub Actions**: all workflow actions.
-- **aube (JavaScript)**: extension, unit-test, and Playwright UI-test workspace packages (root `aube-lock.yaml`).
+- **GitHub Actions**: all workflow actions, pinned to commit digests.
+- **aube (JavaScript)**: extension, unit-test, and Playwright UI-test workspace packages (root `aube-lock.yaml`), plus aube itself.
+- **mise**: the tool versions in `mise.toml`.
 - **Ruby/Bundler**: Jekyll and other Ruby gems.
 
-Dependabot groups related updates, labels its pull requests (`dependencies`, `github-actions`, `pnpm`, `ruby`, `bundler`, `automated`), and uses a `chore:` commit prefix.
+Renovate waits seven days after each release, uses `chore(deps):` commit messages, and merges its pull requests automatically once the required `ci` and `renovate-verify` checks pass. On Renovate branches, `.github/workflows/aube-lock.yml` regenerates `aube-lock.yaml` and runs `./script/cibuild` before publishing those checks. See [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md) for the reasoning.
 
 To update dependencies manually:
 
@@ -263,7 +265,7 @@ Additional documentation lives in README files in subfolders:
 - `browser-extensions/extension/src/js/README.md` — unit and automated browser testing for the extension.
 - `browser-extensions/extension/src/js/tests/ui-test/README.md` — Playwright-based UI testing notes.
 - `browser-extensions/extension/src/css/README.md` — notes on custom CSS for the extension.
-- `docs/adr/` — architecture decision records, such as the move to aube.
+- `docs/adr/` — architecture decision records, such as the moves to aube and Renovate.
 - `docs/plan-third-party-css.md` — plan for managing third-party CSS.
 - `images/README.md` — general image guidelines.
 - `images/badges/README.md` — challenge badge image generation and star overlays.
@@ -353,7 +355,8 @@ GitHub Actions run number:
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for how to report a vulnerability. CodeQL
-analysis and a weekly `aube audit` run on this repository.
+analysis and a weekly `aube audit` run on this repository, and Renovate keeps
+dependencies up to date.
 
 ## Licence
 
