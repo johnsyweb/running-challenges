@@ -5,7 +5,7 @@
  * Run from repo root so that paths resolve correctly; or from extension package dir (script resolves root).
  */
 
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -44,8 +44,29 @@ function deepMerge(base, override) {
   return result;
 }
 
-function run(cmd, opts = {}) {
-  execSync(cmd, { stdio: "inherit", cwd: root, ...opts });
+function webExt(args) {
+  execFileSync("aube", ["exec", "web-ext", ...args], {
+    stdio: "inherit",
+    cwd: root,
+  });
+}
+
+function copy(from, to) {
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.cpSync(from, to, { recursive: true, dereference: true });
+}
+
+function copyPngs(fromDir, toDir) {
+  fs.mkdirSync(toDir, { recursive: true });
+  for (const file of fs.readdirSync(fromDir)) {
+    if (file.endsWith(".png")) {
+      fs.copyFileSync(path.join(fromDir, file), path.join(toDir, file));
+    }
+  }
+}
+
+function isTestDirectory(source) {
+  return path.basename(source) === "tests";
 }
 
 function buildBrowser(browser) {
@@ -59,74 +80,78 @@ function buildBrowser(browser) {
   fs.mkdirSync(buildDir, { recursive: true });
 
   const nm = path.join(extensionDir, "node_modules");
+  const thirdPartyJs = path.join(buildDir, "js/lib/third-party");
+  const thirdPartyCss = path.join(buildDir, "css/third-party");
 
-  run(
-    `mkdir -p "${buildDir}/images/badges" "${buildDir}/images/flags" "${buildDir}/css/third-party" "${buildDir}/js/lib/third-party"`,
+  copyPngs(
+    path.join(root, "images/badges/256x256"),
+    path.join(buildDir, "images/badges"),
   );
-  run(`cp -r images/badges/256x256/*.png "${buildDir}/images/badges/"`);
-  run(`cp -r images/flags/twemoji/png/*.png "${buildDir}/images/flags/"`);
-  run(`cp -r images/logo "${buildDir}/images/"`);
+  copyPngs(
+    path.join(root, "images/flags/twemoji/png"),
+    path.join(buildDir, "images/flags"),
+  );
+  copy(path.join(root, "images/logo"), path.join(buildDir, "images/logo"));
 
-  run(
-    `mkdir -p "${buildDir}/js/lib/third-party/jquery" "${buildDir}/js/lib/third-party/leaflet" "${buildDir}/js/lib/third-party/leaflet-fullscreen" "${buildDir}/js/lib/third-party/leaflet-markercluster" "${buildDir}/js/lib/third-party/leaflet-extramarkers" "${buildDir}/js/lib/third-party/leaflet-canvasicon" "${buildDir}/js/lib/third-party/leaflet-piechart" "${buildDir}/js/lib/third-party/d3-voronoi"`,
+  copy(
+    path.join(nm, "jquery/dist/jquery.js"),
+    path.join(thirdPartyJs, "jquery/jquery-3.6.0.js"),
   );
-  run(
-    `cp "${nm}/jquery/dist/jquery.js" "${buildDir}/js/lib/third-party/jquery/jquery-3.6.0.js"`,
+  copy(
+    path.join(nm, "leaflet/dist/leaflet.js"),
+    path.join(thirdPartyJs, "leaflet/leaflet-1.3.1.js"),
   );
-  run(
-    `cp "${nm}/leaflet/dist/leaflet.js" "${buildDir}/js/lib/third-party/leaflet/leaflet-1.3.1.js"`,
+  copy(
+    path.join(nm, "leaflet.fullscreen/Control.FullScreen.js"),
+    path.join(thirdPartyJs, "leaflet-fullscreen/leaflet-fullscreen-1.1.0.js"),
   );
-  run(
-    `cp "${nm}/leaflet.fullscreen/Control.FullScreen.js" "${buildDir}/js/lib/third-party/leaflet-fullscreen/leaflet-fullscreen-1.1.0.js"`,
+  copy(
+    path.join(nm, "leaflet.markercluster/dist/leaflet.markercluster.js"),
+    path.join(
+      thirdPartyJs,
+      "leaflet-markercluster/leaflet-markercluster-1.3.0.js",
+    ),
   );
-  run(
-    `cp "${nm}/leaflet.markercluster/dist/leaflet.markercluster.js" "${buildDir}/js/lib/third-party/leaflet-markercluster/leaflet-markercluster-1.3.0.js"`,
+  copy(
+    path.join(nm, "leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js"),
+    path.join(
+      thirdPartyJs,
+      "leaflet-extramarkers/leaflet-extramarkers-1.0.6.js",
+    ),
   );
-  run(
-    `cp "${nm}/leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js" "${buildDir}/js/lib/third-party/leaflet-extramarkers/leaflet-extramarkers-1.0.6.js"`,
+  copy(
+    path.join(nm, "d3-voronoi/dist/d3-voronoi.js"),
+    path.join(thirdPartyJs, "d3-voronoi/d3-voronoi.js"),
   );
-  run(
-    `cp "${nm}/d3-voronoi/dist/d3-voronoi.js" "${buildDir}/js/lib/third-party/d3-voronoi/d3-voronoi.js"`,
+  copy(
+    path.join(nm, "leaflet-canvasicon/leaflet-canvasicon.js"),
+    path.join(thirdPartyJs, "leaflet-canvasicon/leaflet-canvasicon-0.1.6.js"),
   );
-  run(
-    `cp "${nm}/leaflet-canvasicon/leaflet-canvasicon.js" "${buildDir}/js/lib/third-party/leaflet-canvasicon/leaflet-canvasicon-0.1.6.js"`,
-  );
-  run(
-    `cp "${nm}/leaflet-piechart/leaflet-piechart.js" "${buildDir}/js/lib/third-party/leaflet-piechart/leaflet-piechart-0.1.2.js"`,
+  copy(
+    path.join(nm, "leaflet-piechart/leaflet-piechart.js"),
+    path.join(thirdPartyJs, "leaflet-piechart/leaflet-piechart-0.1.2.js"),
   );
 
-  run(
-    `mkdir -p "${buildDir}/css/third-party/leaflet" "${buildDir}/css/third-party/leaflet-fullscreen" "${buildDir}/css/third-party/leaflet-markercluster" "${buildDir}/css/third-party/leaflet-extramarkers"`,
+  copy(
+    path.join(nm, "leaflet/dist/leaflet.css"),
+    path.join(thirdPartyCss, "leaflet/leaflet.css"),
   );
-  run(
-    `cp "${nm}/leaflet/dist/leaflet.css" "${buildDir}/css/third-party/leaflet/leaflet.css"`,
+  copy(
+    path.join(nm, "leaflet/dist/images"),
+    path.join(thirdPartyCss, "leaflet/images"),
   );
-  run(
-    `cp -r "${nm}/leaflet/dist/images" "${buildDir}/css/third-party/leaflet/"`,
+  const extramarkersDest = path.join(thirdPartyCss, "leaflet-extramarkers");
+  copy(
+    path.join(
+      nm,
+      "leaflet-extra-markers/dist/css/leaflet.extra-markers.min.css",
+    ),
+    path.join(extramarkersDest, "leaflet.extra-markers.css"),
   );
-  const extramarkersCssDir = path.join(
-    nm,
-    "leaflet-extra-markers",
-    "dist",
-    "css",
+  copyPngs(
+    path.join(nm, "leaflet-extra-markers/dist/img"),
+    path.join(extramarkersDest, "images"),
   );
-  const extramarkersImgDir = path.join(
-    nm,
-    "leaflet-extra-markers",
-    "dist",
-    "img",
-  );
-  const extramarkersDest = path.join(
-    buildDir,
-    "css",
-    "third-party",
-    "leaflet-extramarkers",
-  );
-  run(`mkdir -p "${extramarkersDest}/images"`);
-  run(
-    `cp "${extramarkersCssDir}/leaflet.extra-markers.min.css" "${extramarkersDest}/leaflet.extra-markers.css"`,
-  );
-  run(`cp ${extramarkersImgDir}/*.png "${extramarkersDest}/images/"`);
   const extramarkersCssPath = path.join(
     extramarkersDest,
     "leaflet.extra-markers.css",
@@ -142,31 +167,30 @@ function buildBrowser(browser) {
     (_, file) => `url("${basePath}/${file}")`,
   );
   fs.writeFileSync(extramarkersCssPath, rewrittenCss);
-  run(
-    `cp "${nm}/leaflet.fullscreen/Control.FullScreen.css" "${buildDir}/css/third-party/leaflet-fullscreen/Control.FullScreen.css"`,
-  );
-  run(
-    `cp "${nm}/leaflet.fullscreen/icon-fullscreen.png" "${buildDir}/css/third-party/leaflet-fullscreen/icon-fullscreen.png"`,
-  );
-  run(
-    `cp "${nm}/leaflet.fullscreen/icon-fullscreen-2x.png" "${buildDir}/css/third-party/leaflet-fullscreen/icon-fullscreen-2x.png"`,
-  );
-  run(
-    `cp "${nm}/leaflet.markercluster/dist/MarkerCluster.css" "${buildDir}/css/third-party/leaflet-markercluster/"`,
-  );
-  run(
-    `cp "${nm}/leaflet.markercluster/dist/MarkerCluster.Default.css" "${buildDir}/css/third-party/leaflet-markercluster/"`,
-  );
-  run(
-    `rsync -av browser-extensions/extension/src/js "${buildDir}" --exclude tests`,
-  );
-  run(
-    `cp -r browser-extensions/extension/src/html browser-extensions/extension/src/css "${buildDir}/"`,
-  );
-  if (fs.existsSync(path.join(srcDir, "images"))) {
-    run(
-      `cp -r browser-extensions/extension/src/images/* "${buildDir}/images/"`,
+  for (const file of [
+    "Control.FullScreen.css",
+    "icon-fullscreen.png",
+    "icon-fullscreen-2x.png",
+  ]) {
+    copy(
+      path.join(nm, "leaflet.fullscreen", file),
+      path.join(thirdPartyCss, "leaflet-fullscreen", file),
     );
+  }
+  for (const file of ["MarkerCluster.css", "MarkerCluster.Default.css"]) {
+    copy(
+      path.join(nm, "leaflet.markercluster/dist", file),
+      path.join(thirdPartyCss, "leaflet-markercluster", file),
+    );
+  }
+  fs.cpSync(path.join(srcDir, "js"), path.join(buildDir, "js"), {
+    recursive: true,
+    filter: (source) => !isTestDirectory(source),
+  });
+  copy(path.join(srcDir, "html"), path.join(buildDir, "html"));
+  copy(path.join(srcDir, "css"), path.join(buildDir, "css"));
+  if (fs.existsSync(path.join(srcDir, "images"))) {
+    copy(path.join(srcDir, "images"), path.join(buildDir, "images"));
   }
 
   fs.writeFileSync(
@@ -188,15 +212,18 @@ function buildBrowser(browser) {
   fs.writeFileSync(path.join(buildDir, "manifest.json"), manifestStr + "\n");
 
   const artifactsDir = path.join(buildDir, "web-ext-artifacts");
-  run(
-    `aube exec web-ext build --source-dir "${buildDir}" --artifacts-dir "${artifactsDir}" --ignore-files js/lib/third-party/**`,
-  );
+  webExt(["build", "--source-dir", buildDir, "--artifacts-dir", artifactsDir]);
   if (browser === "firefox") {
     try {
       // Ignore third-party libraries in lint to avoid noise from their innerHTML usage.
-      run(
-        `aube exec web-ext lint --self-hosted --source-dir "${buildDir}" --ignore-files js/lib/third-party/**`,
-      );
+      webExt([
+        "lint",
+        "--self-hosted",
+        "--source-dir",
+        buildDir,
+        "--ignore-files",
+        "js/lib/third-party/**",
+      ]);
     } catch (_) {
       // lint can fail (e.g. Bus error on some platforms); build already ran
     }
