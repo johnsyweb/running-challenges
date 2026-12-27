@@ -4,6 +4,7 @@ import esbuild from "esbuild";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { leafletFromGlobal } from "./leaflet-from-global.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,32 +21,12 @@ const leafletCssPath = path.join(
   "dist",
   "leaflet.css",
 );
-const extramarkersCssPath = path.join(
-  extensionDir,
-  "node_modules",
-  "leaflet-extra-markers",
-  "dist",
-  "css",
-  "leaflet.extra-markers.min.css",
-);
-const EXTRAMARKERS_IMG_BASE =
-  "https://unpkg.com/leaflet-extra-markers@1.0.6/dist/img/";
-
 let leafletCssEmbed = '""';
 if (fs.existsSync(leafletCssPath)) {
-  let combinedCss =
+  leafletCssEmbed = JSON.stringify(
     ".leaflet-container { position: relative; }\n" +
-    fs.readFileSync(leafletCssPath, "utf8");
-  if (fs.existsSync(extramarkersCssPath)) {
-    const extramarkersCss = fs.readFileSync(extramarkersCssPath, "utf8");
-    combinedCss +=
-      "\n" +
-      extramarkersCss.replace(
-        /url\s*\(\s*["']?\.\.\/img\//g,
-        `url("${EXTRAMARKERS_IMG_BASE}`,
-      );
-  }
-  leafletCssEmbed = JSON.stringify(combinedCss);
+      fs.readFileSync(leafletCssPath, "utf8"),
+  );
 }
 
 // Tampermonkey etc. expect @version in the form x.y.z (three parts)
@@ -204,6 +185,7 @@ async function build() {
     format: "iife",
     target: ["chrome100", "firefox100"],
     outfile,
+    plugins: [leafletFromGlobal],
     banner: {
       js: `${userscriptHeader}\n\n${shim}\n`,
     },

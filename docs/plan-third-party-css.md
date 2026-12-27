@@ -3,9 +3,9 @@
 ## Current state (after implementation)
 
 - **Leaflet core**: CSS and images come from npm in the build (`leaflet/dist/leaflet.css`, `leaflet/dist/images`).
-- **leaflet.fullscreen**: CSS and icons from npm (`Control.FullScreen.css`, `icon-fullscreen*.png`).
-- **leaflet.markercluster**: CSS from npm (`MarkerCluster.css`, `MarkerCluster.Default.css`).
-- **leaflet-extramarkers**: **Done.** CSS and images are sourced from the `leaflet-extra-markers` npm package in the build script; extension URL rewriting is done in-script. The vendored `css/third-party/leaflet-extramarkers` directory has been removed.
+- **leaflet.fullscreen**: CSS from npm (`dist/Control.FullScreen.css`, which inlines its icons as SVG).
+- **leaflet.markercluster**: CSS from npm (`dist/MarkerCluster.Default.css`; version 2 animates clusters without CSS).
+- **leaflet-extramarkers**: version 2 draws its markers as SVG, so there is no CSS or images to copy. The extension build bundles it with esbuild.
 
 The only remaining “third-party CSS” to finish was **leaflet-extramarkers**; it is now sourced from npm with in-build URL rewriting.
 

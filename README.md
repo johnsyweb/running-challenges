@@ -162,7 +162,9 @@ mise run build-extension
 
 Third-party libraries (jQuery, Leaflet, and plugins) are installed as npm
 packages and copied into the build; the build script uses the extension
-package’s `node_modules`. This produces unpacked and packaged builds in
+package’s `node_modules`. leaflet-extra-markers is published only as ES
+modules, so the build bundles it with esbuild into a script that adds it to
+Leaflet’s global `L`. This produces unpacked and packaged builds in
 `browser-extensions/chrome/build` and `browser-extensions/firefox/build`
 (including `web-ext-artifacts` with the `.zip` packages).
 

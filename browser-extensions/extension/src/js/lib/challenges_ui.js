@@ -25,40 +25,15 @@
  * ]
  */
 
-function get_extension_url(path) {
-  if (
-    typeof browser !== "undefined" &&
-    browser.runtime &&
-    browser.runtime.getURL
-  ) {
-    return browser.runtime.getURL(path);
-  }
-  if (
-    typeof chrome !== "undefined" &&
-    chrome.runtime &&
-    chrome.runtime.getURL
-  ) {
-    return chrome.runtime.getURL(path);
-  }
-  return path;
-}
+var extra_marker_colours = {
+  cyan: "#32a9dd",
+  green_light: "#70b044",
+  yellow: "#f5bb39",
+  purple: "#440444",
+};
 
-function apply_fullscreen_icon_styles() {
-  try {
-    var control = document.querySelector(".leaflet-control-zoom-fullscreen");
-    if (!control) return;
-    var iconPath =
-      window.devicePixelRatio && window.devicePixelRatio > 1
-        ? "css/third-party/leaflet-fullscreen/icon-fullscreen-2x.png"
-        : "css/third-party/leaflet-fullscreen/icon-fullscreen.png";
-    var url = get_extension_url(iconPath);
-    control.style.backgroundImage = 'url("' + url + '")';
-    control.style.backgroundSize = "26px 26px";
-    control.style.backgroundRepeat = "no-repeat";
-    control.style.backgroundPosition = "0 0";
-  } catch (e) {
-    // Intentionally ignore styling errors; map still works without icon.
-  }
+function extra_marker_icon(colour, svg) {
+  return new L.ExtraMarkers.Icon({ color: colour, svg: svg });
 }
 
 function generate_challenge_table() {
@@ -604,11 +579,10 @@ function drawExplorerMap(divId, data) {
   createVoronoiMapPrototype();
 
   console.log("Initialising the explorer map container");
-  var r_map = L.map(divId).setView(default_centre, 2);
-  // Allow it to be fullscreen
-  L.control.fullscreen().addTo(r_map);
-
-  apply_fullscreen_icon_styles();
+  var r_map = L.map(divId, { fullscreenControl: true }).setView(
+    default_centre,
+    2,
+  );
 
   // Ensure Leaflet recalculates container size and repositions layers after layout (fixes tiles/markers outside bounds in table layouts).
   r_map.whenReady(function () {
@@ -840,14 +814,10 @@ function showCountryEvents(map_data, data, countryId, depth) {
   // Icon for an event we have run
 
   // Icon for an event we have not run
-  var event_not_run_icon = L.ExtraMarkers.icon({
-    markerColor: "cyan",
-    shape: "square",
-    // These still add the div elements for the shadow, it would be better if it didn't.
-    // shadowUrl: null,
-    // shadowRetinaUrl: null,
-    // shadowSize: [0, 0],
-  });
+  var event_not_run_icon = extra_marker_icon(
+    extra_marker_colours.cyan,
+    L.ExtraMarkers.PinSquare,
+  );
 
   $.each(data.geo_data.data.events, function (event_name, event_info) {
     if (event_info.country_id == countryId) {
@@ -950,16 +920,16 @@ function create_challenge_map_voronoi(_divId, challenge_data, data) {
   console.log(
     "Initialising the challenge voronoi map container for id=" + map_element_id,
   );
-  var r_map = L.map(map_element_id).setView(map_centre_lat_lon, 2);
+  var r_map = L.map(map_element_id, { fullscreenControl: true }).setView(
+    map_centre_lat_lon,
+    2,
+  );
 
   // Add the new map to our set of maps for future reference
   challenge_maps[map_element_id] = {
     map: r_map,
     div_id: map_element_id,
   };
-
-  // Allow it to be fullscreen
-  r_map.addControl(new L.Control.Fullscreen());
 
   // Set the openstreetmap tiles
   var tilelayer_openstreetmap = L.tileLayer(
@@ -1042,45 +1012,45 @@ function create_challenge_map_voronoi(_divId, challenge_data, data) {
 }
 
 function create_challenge_map_standard(map_id, challenge_data, data) {
-  var home_parkrun_marker_colour = "purple";
+  var home_parkrun_marker_colour = extra_marker_colours.purple;
 
   // Create empty vector for each layer
   // var home_parkrun = new L.featureGroup()
   var events_complete = new L.featureGroup();
   // var events_complete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-green.png")})
-  var events_complete_icon = L.ExtraMarkers.icon({
-    markerColor: "green-light",
-    shape: "circle",
-  });
-  var events_complete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "circle",
-  });
+  var events_complete_icon = extra_marker_icon(
+    extra_marker_colours.green_light,
+    L.ExtraMarkers.PinCircle,
+  );
+  var events_complete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinCircle,
+  );
   var events_nearest_incomplete = new L.featureGroup();
   // var events_nearest_incomplete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-orange.png")})
-  var events_nearest_incomplete_icon = L.ExtraMarkers.icon({
-    markerColor: "yellow",
-    shape: "penta",
-  });
-  var events_nearest_incomplete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "penta",
-  });
+  var events_nearest_incomplete_icon = extra_marker_icon(
+    extra_marker_colours.yellow,
+    L.ExtraMarkers.PinPentagon,
+  );
+  var events_nearest_incomplete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinPentagon,
+  );
   var events_incomplete = new L.featureGroup();
   // var events_incomplete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-red.png")})
-  var events_incomplete_icon = L.ExtraMarkers.icon({
-    markerColor: "cyan",
-    shape: "square",
-  });
-  var events_incomplete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "square",
-  });
+  var events_incomplete_icon = extra_marker_icon(
+    extra_marker_colours.cyan,
+    L.ExtraMarkers.PinSquare,
+  );
+  var events_incomplete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinSquare,
+  );
 
-  var events_ineligible_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "star",
-  });
+  var events_ineligible_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinStar,
+  );
 
   // // Add the home parkrun if it has been defined
   // if (challenge_data.home_parkrun) {
@@ -1117,7 +1087,10 @@ function create_challenge_map_standard(map_id, challenge_data, data) {
       map_centre_lat_lon = [+home_parkrun_info.lat, +home_parkrun_info.lon];
     }
   }
-  var mymap = L.map(map_element_id).setView(map_centre_lat_lon, 10);
+  var mymap = L.map(map_element_id, { fullscreenControl: true }).setView(
+    map_centre_lat_lon,
+    10,
+  );
 
   // Add the new map to our set of maps for future reference
   challenge_maps[map_element_id] = {
@@ -1316,10 +1289,6 @@ function create_challenge_map_standard(map_id, challenge_data, data) {
   L.control
     .layers(base_maps, overlay_markers, layer_control_options)
     .addTo(mymap);
-
-  L.control.fullscreen().addTo(mymap);
-
-  apply_fullscreen_icon_styles();
 }
 
 function event_has_valid_location(event_info) {

@@ -245,6 +245,66 @@ test("Explorer map shows country completion pie charts", async ({
   expect(await pieCharts.count()).toBeGreaterThan(0);
 });
 
+test("Record Breaker map can go fullscreen", async ({
+  page,
+  countryDomain,
+}) => {
+  await installNetworkFreeMocks(page, countryDomain, "482");
+  await page.goto(`https://www.${countryDomain}/parkrunner/482/all/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator("#running_challenges_messages_div")).toHaveText(
+    "Additional badges provided by Running Challenges",
+    { timeout: 15000 },
+  );
+
+  await page.locator("#challenge_record-breaker_show_map").click();
+
+  const recordBreakerMap = page.locator("#challenge_map_record-breaker");
+  await expect(
+    recordBreakerMap.locator(".leaflet-control-zoom-fullscreen"),
+  ).toBeVisible();
+});
+
+test("Challenge maps pin completed events", async ({ page, countryDomain }) => {
+  await installNetworkFreeMocks(page, countryDomain, "1309364");
+  await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator("#running_challenges_messages_div")).toHaveText(
+    "Additional badges provided by Running Challenges",
+    { timeout: 15000 },
+  );
+
+  await page.locator("#challenge_alphabeteer_show_map").click();
+
+  const alphabeteerMap = page.locator("#challenge_map_alphabeteer");
+  await expect(
+    alphabeteerMap.locator(".leaflet-marker-pane svg").first(),
+  ).toBeVisible();
+});
+
+test("Challenge maps cluster the other qualifying events", async ({
+  page,
+  countryDomain,
+}) => {
+  await installNetworkFreeMocks(page, countryDomain, "1309364");
+  await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator("#running_challenges_messages_div")).toHaveText(
+    "Additional badges provided by Running Challenges",
+    { timeout: 15000 },
+  );
+
+  await page.locator("#challenge_alphabeteer_show_map").click();
+
+  const alphabeteerMap = page.locator("#challenge_map_alphabeteer");
+  await alphabeteerMap.locator(".leaflet-control-layers").hover();
+  await alphabeteerMap.getByLabel("Other Qualifying Events").check();
+  await expect(alphabeteerMap.locator(".marker-cluster").first()).toBeVisible();
+});
+
 test("Volunteer roles that make up the v-index are shaded", async ({
   page,
   countryDomain,
