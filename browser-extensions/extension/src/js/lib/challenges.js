@@ -627,7 +627,14 @@ function generate_volunteer_challenge_data(data) {
     });
   }
 
-  return volunteer_challenge_data;
+  return volunteer_challenge_data.sort(by_most_completed_then_name);
+}
+
+function by_most_completed_then_name(a, b) {
+  return (
+    b.subparts_completed_count - a.subparts_completed_count ||
+    a.name.localeCompare(b.name)
+  );
 }
 
 // Function adapted from https://www.movable-type.co.uk/scripts/latlong.html

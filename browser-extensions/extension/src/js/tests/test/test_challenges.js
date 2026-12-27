@@ -1011,6 +1011,61 @@ describe("challenges.js", function () {
         assert.equal(r.complete, false);
       });
     });
+
+    describe("generate_volunteer_challenge_data", function () {
+      const generate_volunteer_challenge_data = challenges.__get__(
+        "generate_volunteer_challenge_data",
+      );
+
+      function role_names(volunteer_data) {
+        return generate_volunteer_challenge_data({ volunteer_data }).map(
+          (role) => role.name,
+        );
+      }
+
+      it("lists the most completed roles first", function () {
+        const names = role_names({
+          Marshal: 3,
+          "Run Director": 10,
+          "Tail Walker": 5,
+        });
+        assert.deepEqual(names.slice(0, 3), [
+          "Run Director",
+          "Tail Walker",
+          "Marshal",
+        ]);
+      });
+
+      it("orders roles with the same count by name", function () {
+        const names = role_names({ Timekeeper: 15, "Tail Walker": 15 });
+        assert.deepEqual(names.slice(0, 2), ["Tail Walker", "Timer"]);
+      });
+
+      it("sorts on the combined count of grouped roles", function () {
+        const names = role_names({
+          "Pre-event Setup": 18,
+          "Finish Tokens": 17,
+          "Finish Token Support": 1,
+        });
+        assert.deepEqual(names.slice(0, 2), [
+          "Finish Tokens & Support",
+          "Pre-event Setup",
+        ]);
+      });
+
+      it("lists roles not yet completed last, by name", function () {
+        const roles = generate_volunteer_challenge_data({
+          volunteer_data: { Marshal: 1 },
+        });
+        const not_completed = roles.slice(1).map((role) => role.name);
+        assert.equal(roles[0].name, "Marshal");
+        assert.deepEqual(
+          not_completed,
+          [...not_completed].sort((a, b) => a.localeCompare(b)),
+        );
+        assert.ok(roles.slice(1).every((role) => role.summary_text === "-"));
+      });
+    });
   });
 
   // Content-script specific functions depend on the full browser environment,
