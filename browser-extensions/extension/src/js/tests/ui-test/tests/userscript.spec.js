@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./country");
 const path = require("path");
 const fs = require("fs");
 const { isOpenStreetMapTile, fulfilWithBlankTile } = require("./map-tiles");
@@ -17,10 +17,6 @@ const REPO_ROOT = path.join(
 );
 const FORK_ASSET_BASE =
   "https://cdn.jsdelivr.net/gh/johnsyweb/running-challenges@master/";
-
-const countryDomain = process.env.COUNTRY_HOSTNAME
-  ? process.env.COUNTRY_HOSTNAME
-  : "parkrun.org.uk";
 
 function safeDebugFilename(title) {
   return title.replace(/[^a-zA-Z0-9-]/g, "_").slice(0, 80);
@@ -194,6 +190,7 @@ test.afterEach(async ({ page }, testInfo) => {
 
 test("Userscript renders explorer map and badges on a parkrun results page", async ({
   page,
+  countryDomain,
 }, testInfo) => {
   // Load the built userscript bundle from the website assets.
   const userscriptPath = path.join(
@@ -352,6 +349,7 @@ test("Userscript renders explorer map and badges on a parkrun results page", asy
 
 test("Userscript challenge map (Pirates) shows eight event markers for athlete 482", async ({
   page,
+  countryDomain,
 }, testInfo) => {
   const userscriptPath = path.join(
     __dirname,
