@@ -62,7 +62,7 @@ step-by-step instructions, with screenshots, for each browser.
 - Read the [FAQs](https://running-challenges.co.uk/faq/) and the
   [Get Started guide](https://running-challenges.co.uk/getstarted/).
 - Report bugs or request features in
-  [GitHub issues](https://github.com/fraz3alpha/running-challenges/issues).
+  [GitHub issues](https://github.com/johnsyweb/running-challenges/issues).
 - For detailed feedback, configuration help, or debugging, email
   [teamtcmakers@gmail.com](mailto:teamtcmakers@gmail.com).
 

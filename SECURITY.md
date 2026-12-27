@@ -7,7 +7,7 @@ Store, Firefox Add-ons, and the website's userscript, receives security fixes.
 
 ## Reporting a vulnerability
 
-Please [open a GitHub issue](https://github.com/fraz3alpha/running-challenges/issues/new)
+Please [open a GitHub issue](https://github.com/johnsyweb/running-challenges/issues/new)
 with "Security:" at the start of the title. Include:
 
 - what you found and why it is a risk;
