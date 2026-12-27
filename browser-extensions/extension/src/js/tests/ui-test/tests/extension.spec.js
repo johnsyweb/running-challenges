@@ -243,8 +243,7 @@ test("Explorer map shows country completion pie charts", async ({ page }) => {
   // Assert that at least one pie chart canvas is present on the explorer map.
   const pieCharts = explorerMap.locator("canvas.leaflet-piechart-icon");
   await page.waitForFunction(
-    () =>
-      document.querySelectorAll("canvas.leaflet-piechart-icon").length > 0,
+    () => document.querySelectorAll("canvas.leaflet-piechart-icon").length > 0,
     null,
     { timeout: 15000 },
   );
