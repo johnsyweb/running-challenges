@@ -40,16 +40,18 @@ if (fs.existsSync(leafletCssPath)) {
     const extramarkersCss = fs.readFileSync(extramarkersCssPath, "utf8");
     combinedCss +=
       "\n" +
-      extramarkersCss.replace(/url\s*\(\s*["']?\.\.\/img\//g, `url("${EXTRAMARKERS_IMG_BASE}`);
+      extramarkersCss.replace(
+        /url\s*\(\s*["']?\.\.\/img\//g,
+        `url("${EXTRAMARKERS_IMG_BASE}`,
+      );
   }
   leafletCssEmbed = JSON.stringify(combinedCss);
 }
 
 // Tampermonkey etc. expect @version in the form x.y.z (three parts)
-const USCRIPT_VERSION = (process.env.EXTENSION_BUILD_VERSION || "2.0.1").replace(
-  /^v/,
-  "",
-);
+const USCRIPT_VERSION = (
+  process.env.EXTENSION_BUILD_VERSION || "2.0.1"
+).replace(/^v/, "");
 
 const userscriptHeader = `// ==UserScript==
 // @name         Running Challenges
@@ -199,4 +201,3 @@ build().catch((err) => {
   console.error(err);
   process.exit(1);
 });
-
