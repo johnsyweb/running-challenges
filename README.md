@@ -175,21 +175,6 @@ Your build of the extension is not signed, so Firefox does not allow you to inst
 Instead, for testing purposes, you have to install it as a [temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) (it automatically deletes itself when you quit Firefox).
 In Chrome, go to `chrome://extensions`, enable developer mode, and load the unpacked build.
 
-#### Docker build
-
-You can also build both the Chrome and Firefox extensions at once with Docker.
-From the root of the repository, build the image:
-
-```
-docker build -t rc:latest .
-```
-
-Then run the Docker container:
-
-```
-docker run --rm -v `pwd`:/rc rc:latest
-```
-
 ### Website
 
 The `website` folder contains a Jekyll-based website. You can build and serve the website
