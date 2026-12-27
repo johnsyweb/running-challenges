@@ -157,9 +157,13 @@ package’s `node_modules`. This produces unpacked and packaged builds in
 `browser-extensions/chrome/build` and `browser-extensions/firefox/build`
 (including `web-ext-artifacts` with the `.zip` packages).
 
-To build the userscript, run
-`mise exec -- pnpm --filter running-challenges-extension run build:userscript`.
-It is written to `website/assets/js/running-challenges.user.js`.
+To build the userscript, run `mise run build-userscript`. It is written to
+`website/assets/js/running-challenges.user.js`.
+
+To try your build, run `mise run install-userscript`. It builds the
+userscript, serves it at `http://127.0.0.1:8642/running-challenges.user.js`,
+and opens that address in your default browser so your userscript manager
+offers to install it. Press Ctrl+C to stop the server once it is installed.
 
 Your build of the extension is not signed, so Firefox does not allow you to install it directly from your built file.
 Instead, for testing purposes, you have to install it as a [temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) (it automatically deletes itself when you quit Firefox).
