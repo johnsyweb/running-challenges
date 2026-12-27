@@ -25,7 +25,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Run the unit tests with coverage
@@ -44,7 +44,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Build extensions (Chrome and Firefox)
@@ -118,7 +118,7 @@ jobs:
       - name: Show built extension packages
         run: ls -lR extension-binaries
 
-      - name: Configure node v20
+      - name: Install toolchain with mise
         uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3.6.3
         with:
           install: true
@@ -129,7 +129,7 @@ jobs:
           cd extension-binaries/chrome-extension-package
           unzip *.zip
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         working-directory: ${{ github.workspace }}
         run: aube ci
 
@@ -280,7 +280,7 @@ jobs:
         with:
           install: true
 
-      - name: Install JavaScript dependencies
+      - name: Install packages from aube-lock.yaml
         run: aube ci
 
       - name: Copy dependencies to Website directory
