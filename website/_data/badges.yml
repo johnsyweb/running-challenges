@@ -201,3 +201,7 @@ volunteer:
   - shortname: ambassador
     name: Ambassador
     description: Champion parkrun beyond a single event by supporting event teams, helping new events start, and spreading the word in your community
+
+  - shortname: event-director
+    name: Event Director
+    description: Lead the event team, looking after the course, the volunteers and the relationship with the landowner so that the event happens every week

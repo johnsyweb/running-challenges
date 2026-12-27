@@ -26,6 +26,14 @@ describe("i18n.js", function () {
       assert.deepEqual(logged, []);
     });
 
+    it("recognises Event Director as a known role", function () {
+      assert.equal(
+        get_normalised_volunteer_role("Event Director"),
+        "Event Director",
+      );
+      assert.deepEqual(logged, []);
+    });
+
     it("passes an unknown role through and reports it", function () {
       assert.equal(get_normalised_volunteer_role("Mascot"), "Mascot");
       assert.deepEqual(logged, ["I18N: UNKNOWN VOLUNTEER ROLE: Mascot"]);

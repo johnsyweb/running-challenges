@@ -1077,6 +1077,15 @@ describe("challenges.js", function () {
         assert.equal(ambassador.badge_icon, "volunteer-ambassador");
       });
 
+      it("includes Event Director with its own badge", function () {
+        const [event_director] = generate_volunteer_challenge_data({
+          volunteer_data: { "Event Director": 137, "Run Director": 55 },
+        });
+        assert.equal(event_director.name, "Event Director");
+        assert.equal(event_director.summary_text, "x137");
+        assert.equal(event_director.badge_icon, "volunteer-event-director");
+      });
+
       it("has badge images for every volunteer role", function () {
         const badges_dir = path.resolve(
           __dirname,

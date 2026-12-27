@@ -41,6 +41,7 @@
 // parkwalker
 //
 // Ambassador
+// Event Director
 var domains = {
   // Default english language options, good for most of the domains
   default: {
@@ -86,6 +87,7 @@ var domains = {
       "Event Day Course Check": "Event Day Course Check",
       parkwalker: "parkwalker",
       Ambassador: "Ambassador",
+      "Event Director": "Event Director",
     },
   },
   "www.parkrun.pl": {
