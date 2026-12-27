@@ -3,7 +3,7 @@
 A browser extension to allow you to complete challenges with your parkrun results.
 
 [![Extension Builder](https://github.com/fraz3alpha/running-challenges/actions/workflows/build-extension.yml/badge.svg)](https://github.com/fraz3alpha/running-challenges/actions/workflows/build-extension.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Licence: MIT for code, CC BY-NC-ND 4.0 for media](https://img.shields.io/badge/licence-MIT%20code%20%7C%20CC%20BY--NC--ND%204.0%20media-blue.svg)](#licence)
 [![Chrome Web Store version](https://img.shields.io/chrome-web-store/v/kdapmdimgdebpgolimjnmcdlkbkddoif?label=chrome%20web%20store)](https://chrome.google.com/webstore/detail/running-challenges/kdapmdimgdebpgolimjnmcdlkbkddoif)
 [![Firefox Add-ons version](https://img.shields.io/amo/v/running-challenges?label=firefox%20add-ons)](https://addons.mozilla.org/en-GB/firefox/addon/running-challenges/)
 
@@ -367,8 +367,16 @@ analysis and Dependabot updates run on this repository.
 
 ## Licence
 
-The source code is licensed under the [MIT License](LICENSE). Text, images, and
-other media in the extension and on the website are licensed under
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); see
-[`LICENSE`](LICENSE) and the [licence page](https://running-challenges.co.uk/licence/)
-for details and permissions.
+Running Challenges has two licences, both set out in [`LICENSE`](LICENSE):
+
+- **Source code** is licensed under the [MIT License](https://spdx.org/licenses/MIT.html).
+- **Text, images, and other media**, such as the badge images in the extension
+  and the blog posts on the website, are licensed under
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+  (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International).
+
+Third-party libraries and media, such as Leaflet and the flag icons, keep their
+own licences, which are attributed in their sub-directories. The
+[licence page](https://running-challenges.co.uk/licence/) explains how the
+maintainers would like the code and media to be reused, and how to ask for
+permissions beyond these licences.
