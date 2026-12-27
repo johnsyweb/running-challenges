@@ -231,7 +231,7 @@ This repository uses GitHub Actions for continuous integration and deployment:
 
 - **Production website** (`.github/workflows/build-website.yml`): on push to `master`, or run manually, builds and deploys the main website to the `gh-pages` branch.
 - **Staging website** (`.github/workflows/build-staging-website.yml`): on push to any branch except `master`, `gh-pages`, or `gh-pages-staging`, or run manually, builds and deploys a staging version to `staging.running-challenges.co.uk`.
-- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master` and on pull requests, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts.
+- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master` and on pull requests, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): on push to `master`, pull requests against `master`, and weekly, runs CodeQL security analysis.
 
 ### Dependency management
