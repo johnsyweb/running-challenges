@@ -25,6 +25,17 @@
  * ]
  */
 
+var extra_marker_colours = {
+  cyan: "#32a9dd",
+  green_light: "#70b044",
+  yellow: "#f5bb39",
+  purple: "#440444",
+};
+
+function extra_marker_icon(colour, svg) {
+  return new L.ExtraMarkers.Icon({ color: colour, svg: svg });
+}
+
 function generate_challenge_table() {
   // console.log('Generating Challenge Table')
   var table = $("<table></table>");
@@ -803,14 +814,10 @@ function showCountryEvents(map_data, data, countryId, depth) {
   // Icon for an event we have run
 
   // Icon for an event we have not run
-  var event_not_run_icon = L.ExtraMarkers.icon({
-    markerColor: "cyan",
-    shape: "square",
-    // These still add the div elements for the shadow, it would be better if it didn't.
-    // shadowUrl: null,
-    // shadowRetinaUrl: null,
-    // shadowSize: [0, 0],
-  });
+  var event_not_run_icon = extra_marker_icon(
+    extra_marker_colours.cyan,
+    L.ExtraMarkers.PinSquare,
+  );
 
   $.each(data.geo_data.data.events, function (event_name, event_info) {
     if (event_info.country_id == countryId) {
@@ -1005,45 +1012,45 @@ function create_challenge_map_voronoi(_divId, challenge_data, data) {
 }
 
 function create_challenge_map_standard(map_id, challenge_data, data) {
-  var home_parkrun_marker_colour = "purple";
+  var home_parkrun_marker_colour = extra_marker_colours.purple;
 
   // Create empty vector for each layer
   // var home_parkrun = new L.featureGroup()
   var events_complete = new L.featureGroup();
   // var events_complete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-green.png")})
-  var events_complete_icon = L.ExtraMarkers.icon({
-    markerColor: "green-light",
-    shape: "circle",
-  });
-  var events_complete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "circle",
-  });
+  var events_complete_icon = extra_marker_icon(
+    extra_marker_colours.green_light,
+    L.ExtraMarkers.PinCircle,
+  );
+  var events_complete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinCircle,
+  );
   var events_nearest_incomplete = new L.featureGroup();
   // var events_nearest_incomplete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-orange.png")})
-  var events_nearest_incomplete_icon = L.ExtraMarkers.icon({
-    markerColor: "yellow",
-    shape: "penta",
-  });
-  var events_nearest_incomplete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "penta",
-  });
+  var events_nearest_incomplete_icon = extra_marker_icon(
+    extra_marker_colours.yellow,
+    L.ExtraMarkers.PinPentagon,
+  );
+  var events_nearest_incomplete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinPentagon,
+  );
   var events_incomplete = new L.featureGroup();
   // var events_incomplete_icon = new EventsIcon({iconUrl: browserAPI.runtime.getURL("/images/maps/markers/leaf-red.png")})
-  var events_incomplete_icon = L.ExtraMarkers.icon({
-    markerColor: "cyan",
-    shape: "square",
-  });
-  var events_incomplete_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "square",
-  });
+  var events_incomplete_icon = extra_marker_icon(
+    extra_marker_colours.cyan,
+    L.ExtraMarkers.PinSquare,
+  );
+  var events_incomplete_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinSquare,
+  );
 
-  var events_ineligible_icon_home = L.ExtraMarkers.icon({
-    markerColor: home_parkrun_marker_colour,
-    shape: "star",
-  });
+  var events_ineligible_icon_home = extra_marker_icon(
+    home_parkrun_marker_colour,
+    L.ExtraMarkers.PinStar,
+  );
 
   // // Add the home parkrun if it has been defined
   // if (challenge_data.home_parkrun) {

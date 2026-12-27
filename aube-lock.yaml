@@ -23,8 +23,8 @@ importers:
         specifier: 0.1.6
         version: 0.1.6
       leaflet-extra-markers:
-        specifier: 1.2.2
-        version: 1.2.2(leaflet@1.9.4)
+        specifier: 2.0.1
+        version: 2.0.1(leaflet@1.9.4)
       leaflet-piechart:
         specifier: git+https://github.com/sashakavun/leaflet-piechart.git#29fcbb6be4c5e303cf3d0b94ea95997549afffa9
         version: https://codeload.github.com/sashakavun/leaflet-piechart/tar.gz/29fcbb6be4c5e303cf3d0b94ea95997549afffa9
@@ -1601,10 +1601,10 @@ packages:
   leaflet-canvasicon@0.1.6:
     resolution: {integrity: sha512-a9/5eZXZxspUX3sUqYGBbWqHxsLgFINSMdyqOqMxLsjVOzltUCrED3GuXaclUg+z7H34XeHcrSjMz4+R4MNqtg==}
 
-  leaflet-extra-markers@1.2.2:
-    resolution: {integrity: sha512-LQUicXhyOwq0wOFtEftJg9IzAGcQI+6mHgh3wsVntrid149BTqsEgh1UcxPPtzcL7xt8jXY0rssfz7DUZuQudg==}
+  leaflet-extra-markers@2.0.1:
+    resolution: {integrity: sha512-cbCo+YSgnN+tomDJRxv/vf+ZXfLymSKjDDuv7omYaOO+8oj9q9uvwytL+eViyClPuscAT3lNh339R+gr8w20qg==}
     peerDependencies:
-      leaflet: '>= 0.5 < 2'
+      leaflet: ^1.9.4
 
   leaflet-piechart@https://codeload.github.com/sashakavun/leaflet-piechart/tar.gz/29fcbb6be4c5e303cf3d0b94ea95997549afffa9:
     resolution: {gitHosted: true, integrity: sha512-zOhS78rFZKsCdkKi+CkDPrgVQx9j6GmEEnBxX6eKIl9N+bUIMDQoNG6czVLFRBNa7Kcyf+JJkwzmZpW19PeRlw==, tarball: https://codeload.github.com/sashakavun/leaflet-piechart/tar.gz/29fcbb6be4c5e303cf3d0b94ea95997549afffa9}
@@ -4094,7 +4094,7 @@ snapshots:
 
   leaflet-canvasicon@0.1.6: {}
 
-  leaflet-extra-markers@1.2.2(leaflet@1.9.4):
+  leaflet-extra-markers@2.0.1(leaflet@1.9.4):
     dependencies:
       leaflet: 1.9.4
 

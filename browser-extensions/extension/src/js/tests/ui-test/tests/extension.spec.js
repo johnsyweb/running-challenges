@@ -266,6 +266,24 @@ test("Record Breaker map can go fullscreen", async ({
   ).toBeVisible();
 });
 
+test("Challenge maps pin completed events", async ({ page, countryDomain }) => {
+  await installNetworkFreeMocks(page, countryDomain, "1309364");
+  await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(page.locator("#running_challenges_messages_div")).toHaveText(
+    "Additional badges provided by Running Challenges",
+    { timeout: 15000 },
+  );
+
+  await page.locator("#challenge_alphabeteer_show_map").click();
+
+  const alphabeteerMap = page.locator("#challenge_map_alphabeteer");
+  await expect(
+    alphabeteerMap.locator(".leaflet-marker-pane svg").first(),
+  ).toBeVisible();
+});
+
 test("Challenge maps cluster the other qualifying events", async ({
   page,
   countryDomain,

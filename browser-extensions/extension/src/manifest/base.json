@@ -46,7 +46,7 @@
         "js/lib/third-party/leaflet/leaflet-1.3.1.js",
         "js/lib/third-party/leaflet-fullscreen/leaflet-fullscreen.js",
         "js/lib/third-party/leaflet-markercluster/leaflet-markercluster.js",
-        "js/lib/third-party/leaflet-extramarkers/leaflet-extramarkers-1.0.6.js",
+        "js/lib/third-party/leaflet-extramarkers/leaflet-extramarkers.js",
         "js/lib/third-party/leaflet-canvasicon/leaflet-canvasicon-0.1.6.js",
         "js/lib/third-party/leaflet-piechart/leaflet-piechart-0.1.2.js",
         "js/lib/third-party/d3-voronoi/d3-voronoi.js",
@@ -60,8 +60,7 @@
       "css": [
         "css/third-party/leaflet/leaflet.css",
         "css/third-party/leaflet-fullscreen/Control.FullScreen.css",
-        "css/third-party/leaflet-markercluster/MarkerCluster.Default.css",
-        "css/third-party/leaflet-extramarkers/leaflet.extra-markers.css"
+        "css/third-party/leaflet-markercluster/MarkerCluster.Default.css"
       ],
       "run_at": "document_end"
     },

@@ -156,30 +156,6 @@ async function installNetworkFreeMocks(page, hostname, athleteId) {
           })
         : route.fulfill({ status: 404 });
     }
-    const extramarkersImgMatch = url.match(
-      /unpkg\.com\/leaflet-extra-markers@[\d.]+\/dist\/img\/([^/?#]+\.png)/,
-    );
-    if (extramarkersImgMatch) {
-      const extramarkersImgPath = path.join(
-        __dirname,
-        "..",
-        "..",
-        "..",
-        "..",
-        "node_modules",
-        "leaflet-extra-markers",
-        "dist",
-        "img",
-        extramarkersImgMatch[1],
-      );
-      if (fs.existsSync(extramarkersImgPath)) {
-        return route.fulfill({
-          status: 200,
-          contentType: "image/png",
-          body: fs.readFileSync(extramarkersImgPath),
-        });
-      }
-    }
     return route.abort();
   });
 }
@@ -318,10 +294,10 @@ test("Userscript renders explorer map and badges on a parkrun results page", asy
         ".leaflet-tile-pane img, .leaflet-tile",
       );
       const allMarkersInPage = document.querySelectorAll(
-        ".leaflet-marker-icon, .leaflet-piechart-icon",
+        ".leaflet-marker-pane > *",
       );
       const allMarkersInMap = mapEl.querySelectorAll(
-        ".leaflet-marker-icon, .leaflet-piechart-icon",
+        ".leaflet-marker-pane > *",
       );
       const tilesContained = allTilesInPage.length === allTilesInMap.length;
       const markersContained =
@@ -416,7 +392,7 @@ test("Userscript challenge map (Pirates) shows eight event markers for athlete 4
     const piratesMap = page.locator("#challenge_map_pirates");
     await expect(piratesMap).toBeVisible({ timeout: 10000 });
     const markerCount = await piratesMap
-      .locator(".leaflet-marker-icon")
+      .locator(".leaflet-marker-pane > *")
       .count();
     expect(
       markerCount,

@@ -6,9 +6,11 @@
  */
 
 import { execFileSync } from "child_process";
+import esbuild from "esbuild";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { leafletFromGlobal } from "./leaflet-from-global.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -65,11 +67,22 @@ function copyPngs(fromDir, toDir) {
   }
 }
 
+async function bundleLeafletExtraMarkers(outfile) {
+  await esbuild.build({
+    entryPoints: [path.join(extensionDir, "leaflet-plugins/extra-markers.js")],
+    bundle: true,
+    format: "iife",
+    target: ["chrome100", "firefox100"],
+    outfile,
+    plugins: [leafletFromGlobal],
+  });
+}
+
 function isTestDirectory(source) {
   return path.basename(source) === "tests";
 }
 
-function buildBrowser(browser) {
+async function buildBrowser(browser) {
   const buildDir = path.join(root, "browser-extensions", browser, "build");
 
   console.log(`Building ${browser} extension...`);
@@ -109,12 +122,8 @@ function buildBrowser(browser) {
     path.join(nm, "leaflet.markercluster/dist/leaflet.markercluster-global.js"),
     path.join(thirdPartyJs, "leaflet-markercluster/leaflet-markercluster.js"),
   );
-  copy(
-    path.join(nm, "leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js"),
-    path.join(
-      thirdPartyJs,
-      "leaflet-extramarkers/leaflet-extramarkers-1.0.6.js",
-    ),
+  await bundleLeafletExtraMarkers(
+    path.join(thirdPartyJs, "leaflet-extramarkers/leaflet-extramarkers.js"),
   );
   copy(
     path.join(nm, "d3-voronoi/dist/d3-voronoi.js"),
@@ -137,33 +146,6 @@ function buildBrowser(browser) {
     path.join(nm, "leaflet/dist/images"),
     path.join(thirdPartyCss, "leaflet/images"),
   );
-  const extramarkersDest = path.join(thirdPartyCss, "leaflet-extramarkers");
-  copy(
-    path.join(
-      nm,
-      "leaflet-extra-markers/dist/css/leaflet.extra-markers.min.css",
-    ),
-    path.join(extramarkersDest, "leaflet.extra-markers.css"),
-  );
-  copyPngs(
-    path.join(nm, "leaflet-extra-markers/dist/img"),
-    path.join(extramarkersDest, "images"),
-  );
-  const extramarkersCssPath = path.join(
-    extramarkersDest,
-    "leaflet.extra-markers.css",
-  );
-  const cssContent = fs.readFileSync(extramarkersCssPath, "utf8");
-  const extensionUrlPrefix =
-    browser === "chrome"
-      ? "chrome-extension://__MSG_@@extension_id__"
-      : "moz-extension://__MSG_@@extension_id__";
-  const basePath = `${extensionUrlPrefix}/css/third-party/leaflet-extramarkers/images`;
-  const rewrittenCss = cssContent.replace(
-    /url\("\.\.\/img\/([^"]+)"\)/g,
-    (_, file) => `url("${basePath}/${file}")`,
-  );
-  fs.writeFileSync(extramarkersCssPath, rewrittenCss);
   copy(
     path.join(nm, "leaflet.fullscreen/dist/Control.FullScreen.css"),
     path.join(thirdPartyCss, "leaflet-fullscreen/Control.FullScreen.css"),
@@ -240,6 +222,6 @@ function buildBrowser(browser) {
   finalZips.forEach((f) => console.log(path.join(artifactsDir, f)));
 }
 
-buildBrowser("chrome");
-buildBrowser("firefox");
+await buildBrowser("chrome");
+await buildBrowser("firefox");
 console.log("Extension build complete.");
