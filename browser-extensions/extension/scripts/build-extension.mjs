@@ -65,8 +65,8 @@ function copyPngs(fromDir, toDir) {
   }
 }
 
-function isNotTestDirectory(source) {
-  return path.basename(source) !== "tests";
+function isTestDirectory(source) {
+  return path.basename(source) === "tests";
 }
 
 function buildBrowser(browser) {
@@ -185,7 +185,7 @@ function buildBrowser(browser) {
   }
   fs.cpSync(path.join(srcDir, "js"), path.join(buildDir, "js"), {
     recursive: true,
-    filter: isNotTestDirectory,
+    filter: (source) => !isTestDirectory(source),
   });
   copy(path.join(srcDir, "html"), path.join(buildDir, "html"));
   copy(path.join(srcDir, "css"), path.join(buildDir, "css"));
