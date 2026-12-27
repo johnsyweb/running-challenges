@@ -234,9 +234,9 @@ This repository uses GitHub Actions for continuous integration and deployment:
 
 - **Production website** (`.github/workflows/build-website.yml`): on push to `master`, or run manually, builds and deploys the main website to the `gh-pages` branch.
 - **Staging website** (`.github/workflows/build-staging-website.yml`): on push to any branch except `master`, `gh-pages`, or `gh-pages-staging`, or run manually, builds and deploys a staging version to `staging.running-challenges.co.uk`.
-- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master` and on pull requests, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
+- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master`, on pull requests, and when aube-lock starts it after a lockfile commit, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): on push to `master`, pull requests against `master`, and weekly, runs CodeQL security analysis.
-- **aube-lock** (`.github/workflows/aube-lock.yml`): on pushes to Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes the checks that let Renovate merge.
+- **aube-lock** (`.github/workflows/aube-lock.yml`): on pushes to Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, publishes the `renovate-verify` check, and starts the Extension Builder on any lockfile commit so `ci` runs there.
 - **aube-audit** (`.github/workflows/aube-audit.yml`): every Monday morning (Melbourne time), or run manually, runs the same check as `./script/audit`.
 
 ### Dependency management
@@ -248,7 +248,7 @@ This repository uses GitHub Actions for continuous integration and deployment:
 - **mise**: the tool versions in `mise.toml`.
 - **Ruby/Bundler**: Jekyll and other Ruby gems.
 
-Renovate waits seven days after each release, uses `chore(deps):` commit messages, and merges its pull requests automatically once the required `ci` and `renovate-verify` checks pass. On Renovate branches, `.github/workflows/aube-lock.yml` regenerates `aube-lock.yaml` and runs `./script/cibuild` before publishing those checks. See [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md) for the reasoning.
+Renovate waits seven days after each release, uses `chore(deps):` commit messages, and merges its pull requests automatically once every check and status is green, including the required `ci` and `renovate-verify`. On Renovate branches, `.github/workflows/aube-lock.yml` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes `renovate-verify`; when it commits a new lockfile, it starts the Extension Builder on that commit so `ci` reflects the final code. See [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md) for the reasoning.
 
 To update dependencies manually:
 
