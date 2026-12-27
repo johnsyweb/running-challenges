@@ -123,11 +123,6 @@ jobs:
         with:
           install: true
 
-      - name: Install Required OS packages
-        run: |
-          sudo apt-get update && \
-          sudo apt-get install -y xvfb unzip
-
       - name: Unpack extension
         run: |
           ls -lR extension-binaries
@@ -137,6 +132,12 @@ jobs:
       - name: Install JavaScript dependencies
         working-directory: ${{ github.workspace }}
         run: aube ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('aube-lock.yaml') }}
 
       - name: Install Playwright Browsers
         working-directory: ${{ github.workspace }}
