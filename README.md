@@ -109,7 +109,7 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
   Builds the website assets and runs the local Jekyll site via Docker (`build/website/build-local-and-run.sh`). If `PORT` is provided, it overrides the `JEKYLL_PORT` environment variable for that run (default 4000).
 
 - `./script/test`  
-  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` workspace package (`browser-extensions/extension/src/js/tests`), then runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`).
+  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` workspace package (`browser-extensions/extension/src/js/tests`), then installs Playwright's Chromium and runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`).
 
 - `./script/cibuild`  
   Wrapper suitable for CI servers; currently runs `script/test`.

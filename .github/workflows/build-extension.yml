@@ -24,9 +24,6 @@ jobs:
       - name: Install JavaScript dependencies
         run: aube ci
 
-      - name: Install Playwright Browsers
-        run: aube --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
-
       - name: Run script/cibuild
         run: ./script/cibuild
         shell: bash
