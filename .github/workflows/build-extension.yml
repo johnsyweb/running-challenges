@@ -24,9 +24,8 @@ jobs:
       - name: Install JavaScript dependencies
         run: aube ci
 
-      - name: Run script/cibuild
-        run: ./script/cibuild
-        shell: bash
+      - name: Run the unit tests with coverage
+        run: aube --filter running-challenges-tests run test-with-coverage
 
   build-extension:
     name: Build the extension
@@ -69,7 +68,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - build-extension
-      - test-javascript-libraries
     strategy:
       matrix:
         country_hostname:
