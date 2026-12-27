@@ -16,20 +16,40 @@ new to aim for whether you run, jog, walk, or volunteer.
 
 ## Getting started
 
+### Browser extension (Chrome or Firefox on desktop)
+
 1. Install Running Challenges from the
    [Chrome Web Store](https://chrome.google.com/webstore/detail/running-challenges/kdapmdimgdebpgolimjnmcdlkbkddoif)
    or [Firefox Add-ons](https://addons.mozilla.org/en-GB/firefox/addon/running-challenges/).
-   On an iPhone or iPad, or in any browser with a userscript manager (such as
-   Tampermonkey, Violentmonkey, Userscripts, or Stay), install the
-   [userscript](https://running-challenges.co.uk/assets/js/running-challenges.user.js) instead.
 1. Open your parkrun results page, for example
    `https://www.parkrun.com.au/parkrunner/<your athlete number>/all/`.
    Your badges, flags, challenges, and stats appear above the results table.
 1. Optionally, set your home parkrun in the extension's options to unlock
    distance-based stats and maps.
 
+### Userscript (iPhone, iPad, or any browser with a userscript manager)
+
+Use the userscript if you can't install the extension, for example in Safari
+on an iPhone or iPad. It runs the same code as the extension.
+
+1. Install a userscript manager for your device:
+   - **Chrome (desktop):** [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo),
+     [Violentmonkey](https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag),
+     or [Stay](https://chromewebstore.google.com/detail/stay-for-browser/hpbebebpjajeiadiakgckpahmhkbkpoa)
+   - **Firefox (desktop):** [Tampermonkey](https://addons.mozilla.org/en-GB/firefox/addon/tampermonkey/)
+     or [Violentmonkey](https://addons.mozilla.org/en-GB/firefox/addon/violentmonkey/)
+   - **iPhone or iPad (Safari):** [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)
+     or [Stay](https://apps.apple.com/app/stay-for-safari/id1591620171) from the App Store
+1. With the manager installed, open the
+   [Running Challenges userscript](https://running-challenges.co.uk/assets/js/running-challenges.user.js)
+   and confirm when your manager prompts you to add it.
+1. Open your parkrun results page, for example
+   `https://www.parkrun.com.au/parkrunner/<your athlete number>/all/`.
+   The userscript works out your athlete number and home parkrun (your most
+   frequently visited event) from the page.
+
 The [Get Started guide](https://running-challenges.co.uk/getstarted/) has
-step-by-step instructions for each browser.
+step-by-step instructions, with screenshots, for each browser.
 
 ## Help
 
