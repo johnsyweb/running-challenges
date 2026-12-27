@@ -43,6 +43,8 @@ var challenges = rewire("../../lib/challenges.js");
 // );
 
 var assert = require("assert");
+const fs = require("fs");
+const path = require("path");
 
 // challenges.generate_stat_events_run()
 
@@ -1009,6 +1011,116 @@ describe("challenges.js", function () {
         assert.equal(r.subparts_count, 0);
         assert.equal(r.subparts_completed_count, 0);
         assert.equal(r.complete, false);
+      });
+    });
+
+    describe("generate_volunteer_challenge_data", function () {
+      const generate_volunteer_challenge_data = challenges.__get__(
+        "generate_volunteer_challenge_data",
+      );
+
+      function role_names(volunteer_data) {
+        return generate_volunteer_challenge_data({ volunteer_data }).map(
+          (role) => role.name,
+        );
+      }
+
+      it("lists the most completed roles first", function () {
+        const names = role_names({
+          Marshal: 3,
+          "Run Director": 10,
+          "Tail Walker": 5,
+        });
+        assert.deepEqual(names.slice(0, 3), [
+          "Run Director",
+          "Tail Walker",
+          "Marshal",
+        ]);
+      });
+
+      it("orders roles with the same count by name", function () {
+        const names = role_names({ Timekeeper: 15, "Tail Walker": 15 });
+        assert.deepEqual(names.slice(0, 2), ["Tail Walker", "Timer"]);
+      });
+
+      it("sorts on the combined count of grouped roles", function () {
+        const names = role_names({
+          "Pre-event Setup": 18,
+          "Finish Tokens": 17,
+          "Finish Token Support": 1,
+        });
+        assert.deepEqual(names.slice(0, 2), [
+          "Finish Tokens & Support",
+          "Pre-event Setup",
+        ]);
+      });
+
+      it("lists roles not yet completed last, by name", function () {
+        const roles = generate_volunteer_challenge_data({
+          volunteer_data: { Marshal: 1 },
+        });
+        const not_completed = roles.slice(1).map((role) => role.name);
+        assert.equal(roles[0].name, "Marshal");
+        assert.deepEqual(
+          not_completed,
+          [...not_completed].sort((a, b) => a.localeCompare(b)),
+        );
+        assert.ok(roles.slice(1).every((role) => role.summary_text === "-"));
+      });
+
+      function v_index_role_names(volunteer_data) {
+        return generate_volunteer_challenge_data({ volunteer_data })
+          .filter((role) => role.contributes_to_v_index)
+          .map((role) => role.name);
+      }
+
+      it("marks the roles that make up the v-index", function () {
+        const names = v_index_role_names({
+          Marshal: 3,
+          "Run Director": 5,
+          "Tail Walker": 3,
+          Photographer: 1,
+        });
+        assert.deepEqual(names, ["Run Director", "Marshal", "Tail Walker"]);
+      });
+
+      it("never marks a role not yet completed", function () {
+        const names = v_index_role_names({ Timekeeper: 2, "Backup Timer": 2 });
+        assert.deepEqual(names, ["Timer"]);
+      });
+
+      it("includes Ambassador with its own badge", function () {
+        const [ambassador] = generate_volunteer_challenge_data({
+          volunteer_data: { Ambassador: 137, Marshal: 127 },
+        });
+        assert.equal(ambassador.name, "Ambassador");
+        assert.equal(ambassador.summary_text, "x137");
+        assert.equal(ambassador.badge_icon, "volunteer-ambassador");
+      });
+
+      it("includes Event Director with its own badge", function () {
+        const [event_director] = generate_volunteer_challenge_data({
+          volunteer_data: { "Event Director": 137, "Run Director": 55 },
+        });
+        assert.equal(event_director.name, "Event Director");
+        assert.equal(event_director.summary_text, "x137");
+        assert.equal(event_director.badge_icon, "volunteer-event-director");
+      });
+
+      it("has badge images for every volunteer role", function () {
+        const badges_dir = path.resolve(
+          __dirname,
+          "../../../../../../images/badges/256x256",
+        );
+        const missing = challenges
+          .__get__("volunteer_roles_map")
+          .flatMap(({ shortname }) =>
+            ["", "-1-star", "-2-stars", "-3-stars"].map(
+              (suffix) => `volunteer-${shortname}${suffix}.png`,
+            ),
+          )
+          .filter((file) => !fs.existsSync(path.join(badges_dir, file)));
+        assert.deepEqual(missing, []);
       });
     });
   });
