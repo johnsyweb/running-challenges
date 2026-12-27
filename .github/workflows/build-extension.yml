@@ -69,34 +69,13 @@ jobs:
           path: browser-extensions/firefox/build/web-ext-artifacts/running_challenges-firefox-*.zip
 
   integration-test:
-    name: UI Testing
+    name: UI Testing (shard ${{ matrix.shard }} of 5)
     runs-on: ubuntu-latest
     needs:
       - build-extension
     strategy:
       matrix:
-        country_hostname:
-          - "parkrun.ca"
-          - "parkrun.co.at"
-          - "parkrun.co.nl"
-          - "parkrun.co.nz"
-          - "parkrun.co.za"
-          - "parkrun.com.au"
-          - "parkrun.us"
-          - "parkrun.dk"
-          - "parkrun.fi"
-          - "parkrun.fr"
-          - "parkrun.ie"
-          - "parkrun.it"
-          - "parkrun.jp"
-          - "parkrun.lt"
-          - "parkrun.my"
-          - "parkrun.no"
-          - "parkrun.org.uk"
-          - "parkrun.pl"
-          - "parkrun.se"
-          - "parkrun.sg"
-          # - "parkrun.ru" # Russian events are suspended
+        shard: [1, 2, 3, 4, 5]
       fail-fast: false
       # max-parallel: 1
 
@@ -148,9 +127,7 @@ jobs:
       # regressions when moving Leaflet (or other third-party assets) to npm packages.
       - name: Run Playwright tests
         working-directory: ${{ github.workspace }}
-        run: xvfb-run aube --filter running-challenges-chrome-ui-testing run test
-        env:
-          COUNTRY_HOSTNAME: "${{ matrix.country_hostname }}"
+        run: xvfb-run aube --filter running-challenges-chrome-ui-testing run test -- --shard=${{ matrix.shard }}/5 --workers=4
 
       - name: list files in root dir
         run: ls -l
@@ -158,7 +135,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: ui-tests-chrome-${{ matrix.country_hostname }}
+          name: ui-tests-chrome-shard-${{ matrix.shard }}
           path: browser-extensions/extension/src/js/tests/ui-test/playwright-report/
           retention-days: 30
 
@@ -166,14 +143,14 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
-          name: ui-tests-screenshots-${{ matrix.country_hostname }}
+          name: ui-tests-screenshots-shard-${{ matrix.shard }}
           path: browser-extensions/extension/src/js/tests/ui-test/test-results/
           retention-days: 7
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
-          name: ui-tests-html-${{ matrix.country_hostname }}
+          name: ui-tests-html-shard-${{ matrix.shard }}
           path: browser-extensions/extension/src/js/tests/ui-test/playwright-debug/
           retention-days: 7
 

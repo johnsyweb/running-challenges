@@ -23,6 +23,6 @@ if [[ -d "browser-extensions/extension/src/js/tests/ui-test" ]]; then
   unzip -o browser-extensions/chrome/build/web-ext-artifacts/running_challenges-chrome-*.zip -d "$EXT_UNPACKED"
   echo "Installing the Playwright Chromium browser..."
   aube --filter running-challenges-chrome-ui-testing exec playwright install --with-deps chromium
-  aube --filter running-challenges-chrome-ui-testing run test
+  aube --filter running-challenges-chrome-ui-testing run test -- --project=map-tiles --project=parkrun.org.uk
 fi
 

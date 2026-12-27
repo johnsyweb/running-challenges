@@ -1,5 +1,6 @@
 // @ts-check
 const { defineConfig, devices } = require("@playwright/test");
+const COUNTRY_DOMAINS = require("./countries");
 
 /**
  * Read environment variables from file.
@@ -37,9 +38,14 @@ module.exports = defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "map-tiles",
+      testMatch: "map-tiles.spec.js",
     },
+    ...COUNTRY_DOMAINS.map((countryDomain) => ({
+      name: countryDomain,
+      testIgnore: "map-tiles.spec.js",
+      use: { ...devices["Desktop Chrome"], countryDomain },
+    })),
 
     // {
     //   name: 'firefox',

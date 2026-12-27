@@ -109,7 +109,7 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
   Builds the website assets and runs the local Jekyll site via Docker (`build/website/build-local-and-run.sh`). If `PORT` is provided, it overrides the `JEKYLL_PORT` environment variable for that run (default 4000).
 
 - `./script/test`  
-  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` workspace package (`browser-extensions/extension/src/js/tests`), then installs Playwright's Chromium and runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`).
+  Runs the JavaScript unit tests with coverage via the `running-challenges-tests` workspace package (`browser-extensions/extension/src/js/tests`), then installs Playwright's Chromium and runs the Playwright UI tests in `browser-extensions/extension/src/js/tests/ui-test` (Chrome extension loaded via `@playwright/test`) against `parkrun.org.uk`. To test every country, as CI does, run `aube --filter running-challenges-chrome-ui-testing run test`; add `--project=<domain>` to test just one.
 
 - `./script/cibuild`  
   Wrapper suitable for CI servers; currently runs `script/test`.
@@ -252,7 +252,7 @@ This repository uses GitHub Actions for continuous integration and deployment:
 
 - **Production website** (`.github/workflows/build-website.yml`): on push to `master`, or run manually, builds and deploys the main website to the `gh-pages` branch.
 - **Staging website** (`.github/workflows/build-staging-website.yml`): on push to any branch except `master`, `gh-pages`, or `gh-pages-staging`, or run manually, builds and deploys a staging version to `staging.running-challenges.co.uk`.
-- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master`, on pull requests, and when aube-lock starts it after a lockfile commit, runs the unit tests and builds the Chrome and Firefox packages. As soon as the packages are built, it runs the Playwright UI tests against each supported parkrun country and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
+- **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master`, on pull requests, and when aube-lock starts it after a lockfile commit, runs the unit tests and builds the Chrome and Firefox packages. As soon as the packages are built, it runs the Playwright UI tests against each supported parkrun country, split across five jobs, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): on push to `master`, pull requests against `master`, and weekly, runs CodeQL security analysis.
 - **aube-lock** (`.github/workflows/aube-lock.yml`): on pushes to Renovate branches, regenerates `aube-lock.yaml`, runs `./script/cibuild`, publishes the `renovate-verify` check, and starts the Extension Builder on any lockfile commit so `ci` runs there.
 - **aube-audit** (`.github/workflows/aube-audit.yml`): every Monday morning (Melbourne time), or run manually, runs the same check as `./script/audit`.
@@ -327,7 +327,7 @@ It is impossible to add a new country until the new website is made live, and th
 - Get the flag from https://emojipedia.org/twitter/twemoji-2.6/ as described in the flags README.
 - Add the country code and country name to `background.js`
 - Update `browser-extensions/extension/src/js/tests/ui-test/update.sh` with the new parkrun domain, and run the script to pull in new test files
-- Add the new country to the GitHub Actions test list: `.github/workflows/build-extension.yml`
+- Add the new domain to `browser-extensions/extension/src/js/tests/ui-test/countries.js`, so the UI tests run against it
 
 ## Releasing
 

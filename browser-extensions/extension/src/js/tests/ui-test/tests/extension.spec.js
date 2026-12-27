@@ -1,5 +1,6 @@
 // @ts-check
-const { test: base, expect, chromium } = require("@playwright/test");
+const { chromium } = require("@playwright/test");
+const { test: countryTest, expect } = require("./country");
 const path = require("path");
 const fs = require("fs");
 const { isOpenStreetMapTile, fulfilWithBlankTile } = require("./map-tiles");
@@ -22,10 +23,6 @@ async function saveDebugArtifactsOnFailure(page, testInfo) {
     // Ignore (e.g. page closed or no page)
   }
 }
-
-const countryDomain = process.env.COUNTRY_HOSTNAME
-  ? process.env.COUNTRY_HOSTNAME
-  : "parkrun.org.uk";
 
 const extensionPath = path.join(
   __dirname,
@@ -138,7 +135,7 @@ async function installNetworkFreeMocks(page, hostname, athleteId) {
   });
 }
 
-const test = base.extend({
+const test = countryTest.extend({
   context: async ({ browserName }, use) => {
     const browserTypes = { chromium };
     const launchOptions = {
@@ -170,7 +167,7 @@ test.afterEach(async ({ page }, testInfo) => {
   await saveDebugArtifactsOnFailure(page, testInfo);
 });
 
-test("Basic extension load test", async ({ page }) => {
+test("Basic extension load test", async ({ page, countryDomain }) => {
   await installNetworkFreeMocks(page, countryDomain, "1309364");
   await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
     waitUntil: "domcontentloaded",
@@ -183,7 +180,7 @@ test("Basic extension load test", async ({ page }) => {
   );
 });
 
-test("No results for parkrunner load test", async ({ page }) => {
+test("No results for parkrunner load test", async ({ page, countryDomain }) => {
   await installNetworkFreeMocks(page, countryDomain, "999999");
   await page.goto(`https://www.${countryDomain}/parkrunner/999999/all/`, {
     waitUntil: "domcontentloaded",
@@ -196,7 +193,10 @@ test("No results for parkrunner load test", async ({ page }) => {
   );
 });
 
-test("Leaflet markers load with icons (no network)", async ({ page }) => {
+test("Leaflet markers load with icons (no network)", async ({
+  page,
+  countryDomain,
+}) => {
   await installNetworkFreeMocks(page, countryDomain, "1309364");
   await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
     waitUntil: "domcontentloaded",
@@ -216,7 +216,10 @@ test("Leaflet markers load with icons (no network)", async ({ page }) => {
   expect(await markers.count()).toBeGreaterThan(0);
 });
 
-test("Explorer map shows country completion pie charts", async ({ page }) => {
+test("Explorer map shows country completion pie charts", async ({
+  page,
+  countryDomain,
+}) => {
   // Danny NORMAN (A482) has significant UK tourism (e.g. 474/868 UK events).
   await installNetworkFreeMocks(page, countryDomain, "482");
   await page.goto(`https://www.${countryDomain}/parkrunner/482/all/`, {
@@ -244,6 +247,7 @@ test("Explorer map shows country completion pie charts", async ({ page }) => {
 
 test("Volunteer roles that make up the v-index are shaded", async ({
   page,
+  countryDomain,
 }) => {
   await installNetworkFreeMocks(page, countryDomain, "1309364");
   await page.goto(`https://www.${countryDomain}/parkrunner/1309364/all/`, {
@@ -314,18 +318,24 @@ const badgesThatShouldExistMap = {
 
 const notApplicableBadgesPerDomain = {
   "parkrun.co.at": ["volunteer-warm-up-leader"],
+  "parkrun.com.de": ["volunteer-warm-up-leader"],
   "parkrun.pl": ["volunteer-warm-up-leader"],
 };
 
-Object.keys(badgesThatShouldExistMap).forEach((badgeShortname) => {
-  if (countryDomain in notApplicableBadgesPerDomain) {
-    if (notApplicableBadgesPerDomain[countryDomain].includes(badgeShortname)) {
-      console.log(`Skipping ${badgeShortname} for ${countryDomain}`);
-      return;
-    }
-  }
+function isAwardedIn(countryDomain, badgeShortname) {
+  const notApplicable = notApplicableBadgesPerDomain[countryDomain] || [];
+  return !notApplicable.includes(badgeShortname);
+}
 
-  test(`Check for badge awarded: ${badgeShortname}`, async ({ page }) => {
+Object.keys(badgesThatShouldExistMap).forEach((badgeShortname) => {
+  test(`Check for badge awarded: ${badgeShortname}`, async ({
+    page,
+    countryDomain,
+  }) => {
+    test.skip(
+      !isAwardedIn(countryDomain, badgeShortname),
+      `${countryDomain} has no ${badgeShortname} role`,
+    );
     for (const parkrunnerId of badgesThatShouldExistMap[badgeShortname]) {
       await page.unroute("**/*");
       await installNetworkFreeMocks(page, countryDomain, parkrunnerId);
