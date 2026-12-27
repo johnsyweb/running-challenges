@@ -160,6 +160,7 @@ jobs:
   # If we are on the master branch, and it is tagged as a release versino, we should create a release
   publish-extension:
     name: Push the build extensions somewhere
+    if: github.repository == 'fraz3alpha/running-challenges'
     runs-on: ubuntu-latest
     needs:
       - integration-test
@@ -278,7 +279,6 @@ jobs:
       - build-extension
       - build-website
       - integration-test
-      - publish-extension
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
