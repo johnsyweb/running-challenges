@@ -348,7 +348,7 @@ function draw_map(map_id) {
   tilelayer_openstreetmap.addTo(mymap);
 
   // Allow the user to make the map go fullscreen
-  mymap.addControl(new L.Control.Fullscreen());
+  L.control.fullscreen().addTo(mymap);
 
   console.log("Basic map created");
 
