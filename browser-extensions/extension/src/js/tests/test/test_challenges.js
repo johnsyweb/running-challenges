@@ -1068,6 +1068,27 @@ describe("challenges.js", function () {
         assert.ok(roles.slice(1).every((role) => role.summary_text === "-"));
       });
 
+      function v_index_role_names(volunteer_data) {
+        return generate_volunteer_challenge_data({ volunteer_data })
+          .filter((role) => role.contributes_to_v_index)
+          .map((role) => role.name);
+      }
+
+      it("marks the roles that make up the v-index", function () {
+        const names = v_index_role_names({
+          Marshal: 3,
+          "Run Director": 5,
+          "Tail Walker": 3,
+          Photographer: 1,
+        });
+        assert.deepEqual(names, ["Run Director", "Marshal", "Tail Walker"]);
+      });
+
+      it("never marks a role not yet completed", function () {
+        const names = v_index_role_names({ Timekeeper: 2, "Backup Timer": 2 });
+        assert.deepEqual(names, ["Timer"]);
+      });
+
       it("includes Ambassador with its own badge", function () {
         const [ambassador] = generate_volunteer_challenge_data({
           volunteer_data: { Ambassador: 137, Marshal: 127 },

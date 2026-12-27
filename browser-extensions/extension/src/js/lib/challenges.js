@@ -627,9 +627,19 @@ function generate_volunteer_challenge_data(data) {
       update_data_object(this_role_data);
       volunteer_challenge_data.push(this_role_data);
     });
+
+    volunteer_challenge_data.sort(by_most_completed_then_name);
+    mark_v_index_roles(volunteer_challenge_data, volunteer_data);
   }
 
-  return volunteer_challenge_data.sort(by_most_completed_then_name);
+  return volunteer_challenge_data;
+}
+
+function mark_v_index_roles(roles, volunteer_data) {
+  const v_index = generate_stat_v_index(volunteer_data).value;
+  roles.forEach(function (role, position) {
+    role.contributes_to_v_index = Boolean(role.complete) && position < v_index;
+  });
 }
 
 function by_most_completed_then_name(a, b) {

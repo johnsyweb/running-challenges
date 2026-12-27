@@ -267,8 +267,32 @@ function get_challenge_header_row(challenge, data) {
         .attr("height", 24),
     );
   }
+  if (challenge.contributes_to_v_index) {
+    shade_as_v_index_role(main_row);
+  }
 
   return main_row;
+}
+
+const V_INDEX_ROLE_SHADING = "#ece3f7";
+const V_INDEX_ROLE_TEXT = "counts towards your v-index";
+
+function shade_as_v_index_role(row) {
+  const cells = row.children("th");
+  row.attr("title", "This role " + V_INDEX_ROLE_TEXT);
+  cells.css("background-color", V_INDEX_ROLE_SHADING);
+  cells.eq(1).append(visually_hidden_text(" (" + V_INDEX_ROLE_TEXT + ")"));
+}
+
+function visually_hidden_text(text) {
+  return $("<span></span>").text(text).css({
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    overflow: "hidden",
+    clip: "rect(0 0 0 0)",
+    "white-space": "nowrap",
+  });
 }
 
 function generateExplorerTableEntry(table, data) {
