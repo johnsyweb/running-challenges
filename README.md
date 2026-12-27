@@ -114,6 +114,9 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
 - `./script/cibuild`  
   Wrapper suitable for CI servers; currently runs `script/test`.
 
+- `./script/audit`  
+  Checks the JavaScript dependencies for known vulnerabilities of moderate severity or above with `aube audit`, ignoring advisories that have no fix yet.
+
 - `./script/update-screenshots`  
   Captures website screenshots from the live parkrun site with the Chrome extension loaded. Requires the extension to be built (`./script/update`). Screenshots are defined in `browser-extensions/extension/src/js/tests/ui-test/screenshots.yml`.
 
@@ -233,6 +236,7 @@ This repository uses GitHub Actions for continuous integration and deployment:
 - **Staging website** (`.github/workflows/build-staging-website.yml`): on push to any branch except `master`, `gh-pages`, or `gh-pages-staging`, or run manually, builds and deploys a staging version to `staging.running-challenges.co.uk`.
 - **Extension Builder** (`.github/workflows/build-extension.yml`): on push to `master` and on pull requests, runs `./script/cibuild`, builds the Chrome and Firefox packages, runs the Playwright UI tests against each supported parkrun country, and uploads the `.zip` packages as workflow artefacts. Its `ci` job passes only when every other job passes, so branch protection needs just that one check.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): on push to `master`, pull requests against `master`, and weekly, runs CodeQL security analysis.
+- **aube-audit** (`.github/workflows/aube-audit.yml`): every Monday morning (Melbourne time), or run manually, runs the same check as `./script/audit`.
 
 ### Dependency management
 
@@ -348,7 +352,7 @@ GitHub Actions run number:
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for how to report a vulnerability. CodeQL
-analysis and Dependabot updates run on this repository.
+analysis and a weekly `aube audit` run on this repository.
 
 ## Licence
 
