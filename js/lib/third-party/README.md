@@ -12,7 +12,7 @@ The LeafletJS library is extensible. The following are from npm (`browser-extens
 
 - leaflet-extra-markers v1.2.2 (JS + CSS/images; CSS URL rewrite in extension build)
 - leaflet.fullscreen v5.3.3 (JS + CSS from `dist`; the CSS inlines its icons as SVG)
-- leaflet.markercluster v1.5.3 (JS + CSS)
+- leaflet.markercluster v2.0.0 (`dist/leaflet.markercluster-global.js` for Leaflet's global `L`, plus `MarkerCluster.Default.css`)
 
 - leaflet-canvasicon v0.1.6 — from npm; extension and website build copy from `node_modules/leaflet-canvasicon`.
 - leaflet-piechart v0.1.3 — from GitHub (sashakavun/leaflet-piechart#29fcbb6be4c5e303cf3d0b94ea95997549afffa9); extension and website build copy from `node_modules/leaflet-piechart`.

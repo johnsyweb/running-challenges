@@ -106,11 +106,8 @@ function buildBrowser(browser) {
     path.join(thirdPartyJs, "leaflet-fullscreen/leaflet-fullscreen.js"),
   );
   copy(
-    path.join(nm, "leaflet.markercluster/dist/leaflet.markercluster.js"),
-    path.join(
-      thirdPartyJs,
-      "leaflet-markercluster/leaflet-markercluster-1.3.0.js",
-    ),
+    path.join(nm, "leaflet.markercluster/dist/leaflet.markercluster-global.js"),
+    path.join(thirdPartyJs, "leaflet-markercluster/leaflet-markercluster.js"),
   );
   copy(
     path.join(nm, "leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js"),
@@ -171,12 +168,10 @@ function buildBrowser(browser) {
     path.join(nm, "leaflet.fullscreen/dist/Control.FullScreen.css"),
     path.join(thirdPartyCss, "leaflet-fullscreen/Control.FullScreen.css"),
   );
-  for (const file of ["MarkerCluster.css", "MarkerCluster.Default.css"]) {
-    copy(
-      path.join(nm, "leaflet.markercluster/dist", file),
-      path.join(thirdPartyCss, "leaflet-markercluster", file),
-    );
-  }
+  copy(
+    path.join(nm, "leaflet.markercluster/dist/MarkerCluster.Default.css"),
+    path.join(thirdPartyCss, "leaflet-markercluster/MarkerCluster.Default.css"),
+  );
   fs.cpSync(path.join(srcDir, "js"), path.join(buildDir, "js"), {
     recursive: true,
     filter: (source) => !isTestDirectory(source),

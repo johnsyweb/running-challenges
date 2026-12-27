@@ -4,7 +4,7 @@
 import "./bootstrap.js";
 
 import "../node_modules/leaflet.fullscreen/dist/Control.FullScreen.umd.js";
-import "../node_modules/leaflet.markercluster/dist/leaflet.markercluster.js";
+import "../node_modules/leaflet.markercluster/dist/leaflet.markercluster-global.js";
 import "../node_modules/leaflet-extra-markers/dist/js/leaflet.extra-markers.min.js";
 import "../node_modules/leaflet-canvasicon/leaflet-canvasicon.js";
 import "../node_modules/leaflet-piechart/leaflet-piechart.js";

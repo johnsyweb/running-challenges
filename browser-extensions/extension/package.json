@@ -16,7 +16,7 @@
     "leaflet-canvasicon": "0.1.6",
     "leaflet-extra-markers": "1.2.2",
     "leaflet.fullscreen": "5.3.3",
-    "leaflet.markercluster": "1.5.3",
+    "leaflet.markercluster": "2.0.0",
     "leaflet-piechart": "git+https://github.com/sashakavun/leaflet-piechart.git#29fcbb6be4c5e303cf3d0b94ea95997549afffa9"
   },
   "devDependencies": {
