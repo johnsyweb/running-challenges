@@ -263,6 +263,7 @@ Additional documentation lives in README files in subfolders:
 - `browser-extensions/extension/src/js/README.md` — unit and automated browser testing for the extension.
 - `browser-extensions/extension/src/js/tests/ui-test/README.md` — Playwright-based UI testing notes.
 - `browser-extensions/extension/src/css/README.md` — notes on custom CSS for the extension.
+- `docs/adr/` — architecture decision records, such as the move to aube.
 - `docs/plan-third-party-css.md` — plan for managing third-party CSS.
 - `images/README.md` — general image guidelines.
 - `images/badges/README.md` — challenge badge image generation and star overlays.
