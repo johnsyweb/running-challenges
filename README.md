@@ -100,10 +100,10 @@ These scripts are the preferred way to bootstrap the project, run tests, and qui
   Rebuilds both extensions (after bootstrap), and is safe to run after pulling new changes.
 
 - `./script/server [PARKRUN_URL]`  
-  Rebuilds the extensions via `script/update`, then runs `web-ext run` against the Firefox build so you can see changes in Firefox immediately.
+  Runs `script/bootstrap`, then `mise run preview` to open both extensions in Chrome and Firefox (see [Previewing the extensions](#previewing-the-extensions)).
   - If `PARKRUN_URL` is provided as the first argument, that URL is opened.
   - If no argument is given, the `PARKRUN_URL` environment variable is used if set.
-  - If neither is provided, it defaults to `https://www.parkrun.com.au/parkrunner/1001388/all`.
+  - If neither is provided, it defaults to `https://www.parkrun.com.au/parkrunner/1001388/all/`.
 
 - `./script/server-website [PORT]`  
   Builds the website assets and runs the local Jekyll site via Docker (`build/website/build-local-and-run.sh`). If `PORT` is provided, it overrides the `JEKYLL_PORT` environment variable for that run (default 4000).
@@ -153,11 +153,11 @@ The recommended way to build is:
 ./script/setup
 ```
 
-or, after bootstrapping, `./script/update`. You can also build directly with:
+or, after bootstrapping, `./script/update`. You can also build just the
+extensions with:
 
 ```
-source build/version.sh && export EXTENSION_BUILD_VERSION EXTENSION_BUILD_ID
-mise exec -- aube --filter running-challenges-extension run build:extension
+mise run build-extension
 ```
 
 Third-party libraries (jQuery, Leaflet, and plugins) are installed as npm
@@ -173,6 +173,21 @@ To try your build, run `mise run install-userscript`. It builds the
 userscript, serves it at `http://127.0.0.1:8642/running-challenges.user.js`,
 and opens that address in your default browser so your userscript manager
 offers to install it. Press Ctrl+C to stop the server once it is installed.
+
+### Previewing the extensions
+
+These tasks build the extensions, then use `web-ext run` to open a parkrun
+results page in a temporary browser profile with your build loaded:
+
+- `mise run preview-chrome [PARKRUN_URL]` opens Chrome.
+- `mise run preview-firefox [PARKRUN_URL]` opens Firefox.
+- `mise run preview [PARKRUN_URL]` opens both at the same time.
+
+Each opens `PARKRUN_URL` if you give one, otherwise the `PARKRUN_URL`
+environment variable, otherwise
+`https://www.parkrun.com.au/parkrunner/1001388/all/`. The extension reloads
+when its build changes, so run `mise run build-extension` in another terminal
+to see your latest changes. Press Ctrl+C to close the browsers.
 
 Your build of the extension is not signed, so Firefox does not allow you to install it directly from your built file.
 Instead, for testing purposes, you have to install it as a [temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) (it automatically deletes itself when you quit Firefox).

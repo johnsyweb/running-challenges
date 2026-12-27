@@ -4,31 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-eval "$(mise activate bash)" 2>/dev/null || true
-
-DEFAULT_PARKRUN_URL="https://www.parkrun.com.au/parkrunner/1001388/all/"
-
-REQUESTED_URL="${1:-${PARKRUN_URL:-$DEFAULT_PARKRUN_URL}}"
-
 echo "Running script/server"
-echo "Target parkrun URL: ${REQUESTED_URL}"
 
-"$ROOT_DIR/script/update"
+"$ROOT_DIR/script/bootstrap"
 
-echo "Starting Chrome with web-ext (via aube exec)..."
-(
-  cd "$ROOT_DIR"
-  aube --filter running-challenges-extension exec web-ext run \
-    -v \
-    -u "${REQUESTED_URL}" \
-    --target=chromium \
-    --source-dir "${ROOT_DIR}/browser-extensions/chrome/build"
-) &
-
-echo "Starting Firefox with web-ext (via aube exec)..."
-cd "$ROOT_DIR"
-exec aube --filter running-challenges-extension exec web-ext run \
-  -v \
-  -u "${REQUESTED_URL}" \
-  --source-dir "${ROOT_DIR}/browser-extensions/firefox/build"
-
+exec mise run preview "$@"

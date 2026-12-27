@@ -11,6 +11,30 @@ run = "cd website && bundle install"
 description = "Update website/Gemfile.lock to the installed Bundler version (run after gem install bundler)"
 run = "cd website && bundle update --bundler"
 
+[tasks.build-extension]
+description = "Build the Chrome and Firefox extensions into browser-extensions/{chrome,firefox}/build"
+run = [
+  "aube install --frozen-lockfile",
+  ". build/version.sh && aube --filter running-challenges-extension run build:extension",
+]
+
+[tasks.preview-chrome]
+description = "Build the extensions and open a parkrun results page in a temporary Chrome profile with the extension loaded"
+depends = ["build-extension"]
+usage = 'arg "[url]" help="parkrun results page to open" env="PARKRUN_URL" default="https://www.parkrun.com.au/parkrunner/1001388/all/"'
+run = 'aube --filter running-challenges-extension exec web-ext run --target=chromium --start-url "${usage_url}" --source-dir "{{config_root}}/browser-extensions/chrome/build"'
+
+[tasks.preview-firefox]
+description = "Build the extensions and open a parkrun results page in a temporary Firefox profile with the extension loaded"
+depends = ["build-extension"]
+usage = 'arg "[url]" help="parkrun results page to open" env="PARKRUN_URL" default="https://www.parkrun.com.au/parkrunner/1001388/all/"'
+run = 'aube --filter running-challenges-extension exec web-ext run --target=firefox-desktop --start-url "${usage_url}" --source-dir "{{config_root}}/browser-extensions/firefox/build"'
+
+[tasks.preview]
+description = "Preview the extensions in Chrome and Firefox at the same time"
+usage = 'arg "[url]" help="parkrun results page to open" env="PARKRUN_URL" default="https://www.parkrun.com.au/parkrunner/1001388/all/"'
+run = 'mise run preview-chrome "${usage_url}" ::: preview-firefox "${usage_url}"'
+
 [tasks.build-userscript]
 description = "Build the userscript into website/assets/js/running-challenges.user.js"
 run = [
