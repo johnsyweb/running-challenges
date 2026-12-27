@@ -9,12 +9,12 @@ Dependabot's npm ecosystem does not refresh `aube-lock.yaml`. After migrating to
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm, GitHub Actions, mise, and Bundler updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config), configured in `.github/renovate.json`.
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild` (unit tests, extension build, and UI tests), and publishes the `renovate-verify` and `ci` Check Runs on the final HEAD.
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild` (unit tests, extension build, and UI tests), and publishes the `renovate-verify` Check Run on the final HEAD. After a lockfile commit it starts the Extension Builder with `workflow_dispatch`, so the real `ci` check runs on that commit. It never publishes a copy of `ci`: a copy can pass before the real build has finished.
 3. **Single merge gate** — the Extension Builder's `ci` job needs every other job and runs with `always()`, so the branch ruleset requires only `ci` and `renovate-verify`, however the UI Testing matrix changes.
 4. **Renovate membership and branch rulesets** are declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 5. **Atomic cutover** — `.github/dependabot.yml` is removed in the same change that adds Renovate.
 6. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).
-7. **Automerge** — Renovate platform automerge for all update types after green checks; majors stay in separate pull requests.
+7. **Automerge** — Renovate merges every update type itself once every check and status is green, not only the required ones (no platform automerge); majors stay in separate pull requests.
 8. **Commits** — Conventional Commits `chore(deps): …`.
 
 ## Considered options
