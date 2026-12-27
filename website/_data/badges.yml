@@ -197,3 +197,7 @@ volunteer:
   - shortname: parkwalker
     name: parkwalker
     description: The parkwalker is a friendly face(s) who provide support and encouragement to walkers at parkrun events
+
+  - shortname: ambassador
+    name: Ambassador
+    description: Champion parkrun beyond a single event by supporting event teams, helping new events start, and spreading the word in your community

@@ -49,6 +49,7 @@ volunteer_roles_map = [
     name: "Warm Up Leader",
     "matching-roles": ["Warm Up Leader (junior events only)", "Warm Up Leader"],
   },
+  { shortname: "ambassador", name: "Ambassador" },
 ];
 
 function group_volunteer_data(volunteer_data) {

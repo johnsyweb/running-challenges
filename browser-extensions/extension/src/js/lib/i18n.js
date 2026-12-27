@@ -39,6 +39,8 @@
 //
 // New for 2022
 // parkwalker
+//
+// Ambassador
 var domains = {
   // Default english language options, good for most of the domains
   default: {
@@ -83,6 +85,7 @@ var domains = {
       "Car Park Marshal": "Car Park Marshal",
       "Event Day Course Check": "Event Day Course Check",
       parkwalker: "parkwalker",
+      Ambassador: "Ambassador",
     },
   },
   "www.parkrun.pl": {

@@ -43,6 +43,8 @@ var challenges = rewire("../../lib/challenges.js");
 // );
 
 var assert = require("assert");
+const fs = require("fs");
+const path = require("path");
 
 // challenges.generate_stat_events_run()
 
@@ -1064,6 +1066,31 @@ describe("challenges.js", function () {
           [...not_completed].sort((a, b) => a.localeCompare(b)),
         );
         assert.ok(roles.slice(1).every((role) => role.summary_text === "-"));
+      });
+
+      it("includes Ambassador with its own badge", function () {
+        const [ambassador] = generate_volunteer_challenge_data({
+          volunteer_data: { Ambassador: 137, Marshal: 127 },
+        });
+        assert.equal(ambassador.name, "Ambassador");
+        assert.equal(ambassador.summary_text, "x137");
+        assert.equal(ambassador.badge_icon, "volunteer-ambassador");
+      });
+
+      it("has badge images for every volunteer role", function () {
+        const badges_dir = path.resolve(
+          __dirname,
+          "../../../../../../images/badges/256x256",
+        );
+        const missing = challenges
+          .__get__("volunteer_roles_map")
+          .flatMap(({ shortname }) =>
+            ["", "-1-star", "-2-stars", "-3-stars"].map(
+              (suffix) => `volunteer-${shortname}${suffix}.png`,
+            ),
+          )
+          .filter((file) => !fs.existsSync(path.join(badges_dir, file)));
+        assert.deepEqual(missing, []);
       });
     });
   });
