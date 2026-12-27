@@ -40,9 +40,15 @@ on an iPhone or iPad. It runs the same code as the extension.
      or [Violentmonkey](https://addons.mozilla.org/en-GB/firefox/addon/violentmonkey/)
    - **iPhone or iPad (Safari):** [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)
      or [Stay](https://apps.apple.com/app/stay-for-safari/id1591620171) from the App Store
-1. With the manager installed, open the
-   [Running Challenges userscript](https://running-challenges.co.uk/assets/js/running-challenges.user.js)
-   and confirm when your manager prompts you to add it.
+1. With the manager installed, open
+   [`website/assets/js/running-challenges.user.js`](website/assets/js/running-challenges.user.js?raw=true)
+   and confirm when your manager prompts you to add it. GitHub serves the raw
+   file from that link, which your manager recognises as a userscript.
+
+   If you have cloned this repository, run `mise run install-userscript`
+   instead. It builds the userscript from your checkout and opens it so your
+   manager offers to install it.
+
 1. Open your parkrun results page, for example
    `https://www.parkrun.com.au/parkrunner/<your athlete number>/all/`.
    The userscript works out your athlete number and home parkrun (your most
@@ -74,8 +80,8 @@ across the parkrun community.
 ## Development status
 
 Maintained. The current version is 2.0.1 (see `build/version.sh`), published to
-the Chrome Web Store, Firefox Add-ons, and as a userscript on the
-[website](https://running-challenges.co.uk/).
+the Chrome Web Store and Firefox Add-ons, and available as a userscript in
+this repository.
 
 ## Local development
 
