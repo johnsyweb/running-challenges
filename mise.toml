@@ -1,6 +1,6 @@
 [tools]
 node = "26"
-aube = "2.13.0"
+aube = "2.14.0"
 ruby = "3.4"
 
 [tasks.bundle-install]
